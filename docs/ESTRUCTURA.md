@@ -1,5 +1,7 @@
 # Umbral · Estructura y funcionamiento
 
+> **Páginas:** la portada reúne todas las secciones y cada apartado del menú, la biblioteca y la cuenta abren además su propia página (`#/catalogo`, `#/biblioteca`, `#/cuenta`…). Se definen en `src/paginas.jsx`.
+
 > **Top 100:** la sección `#top` (tras el catálogo) muestra los juegos más jugados de Steam el 26 de diciembre de 2026, con buscador, filtro, orden y tandas de 20. Los datos están en `src/data/top100.js`; no se actualizan solos.
 
 > **Cambio de estilo:** botones, tarjetas e imágenes usan las cuatro esquinas redondeadas por igual, sin arcos. Los botones de la barra se rellenan de coral con contenido oscuro al pasar el mouse. El logo de agujero negro se describe en `PROMPTS-LOGO.md`

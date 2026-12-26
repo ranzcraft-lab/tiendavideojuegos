@@ -139,7 +139,7 @@ function OtroLado({ alCerrar }) {
               Sorpréndeme
             </Boton>
             {conServidor && !usuario && (
-              <Boton variante="secundario" icono="persona" onClick={() => salir(() => abrir('acceso'))}>
+              <Boton variante="secundario" icono="persona" onClick={() => salir(() => irA('cuenta'))}>
                 Crear mi cuenta
               </Boton>
             )}

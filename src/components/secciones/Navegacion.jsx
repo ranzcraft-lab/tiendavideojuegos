@@ -7,7 +7,7 @@ import { enlaces } from '../../data/navegacion.js'
 
 const botonIcono = 'anima group btn btn-azul relative grid size-11 place-items-center'
 
-export default function Navegacion() {
+export default function Navegacion({ actual }) {
   const [bajado, setBajado] = useState(false)
   const { bolsa } = useCarrito()
   const { abrir, irA } = useVentanas()
@@ -34,14 +34,7 @@ export default function Navegacion() {
           <ul className="flex gap-2">
             {enlaces.map((enlace) => (
               <li key={enlace.id}>
-                <a
-                  href={`#${enlace.id}`}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    irA(enlace.id)
-                  }}
-                  className="btn btn-azul block px-3 py-2"
-                >
+                <a href={`#/${enlace.id}`} aria-current={actual === enlace.id ? 'page' : undefined} className="btn btn-azul block px-3 py-2">
                   {enlace.nombre}
                 </a>
               </li>
@@ -61,10 +54,10 @@ export default function Navegacion() {
               </span>
             )}
           </button>
-          <button type="button" className={`${botonIcono} max-sm:hidden`} aria-label="Mi biblioteca" onClick={() => irA('biblioteca')}>
+          <button type="button" className={`${botonIcono} max-sm:hidden`} aria-label="Mi biblioteca" aria-current={actual === 'biblioteca' ? 'page' : undefined} onClick={() => irA('biblioteca')}>
             <Icono nombre="biblioteca" />
           </button>
-          <button type="button" className={`${botonIcono} max-sm:hidden`} aria-label="Mi cuenta" onClick={() => abrir('acceso')}>
+          <button type="button" className={`${botonIcono} max-sm:hidden`} aria-label="Mi cuenta" aria-current={actual === 'cuenta' ? 'page' : undefined} onClick={() => irA('cuenta')}>
             <Icono nombre="persona" />
           </button>
           <button type="button" className={`${botonIcono} xl:hidden`} aria-label="Abrir menú" onClick={() => abrir('menu')}>

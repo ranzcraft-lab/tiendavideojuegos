@@ -22,7 +22,7 @@ export default function VentanaMenu() {
       <Boton className="mt-3" variante="secundario" icono="biblioteca" onClick={() => irA('biblioteca')}>
         Mi biblioteca
       </Boton>
-      <Boton className="mt-2" icono="persona" onClick={() => abrir('acceso')}>
+      <Boton className="mt-2" icono="persona" onClick={() => irA('cuenta')}>
         Mi cuenta
       </Boton>
     </nav>

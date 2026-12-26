@@ -113,7 +113,7 @@ const modos = {
 
 export default function VentanaAcceso() {
   const { usuario, conServidor, entrar, registrar } = useCuenta()
-  const { cerrar, abrir } = useVentanas()
+  const { cerrar, abrir, irA, abierta } = useVentanas()
   const [modo, setModo] = useState('entrar')
   const [ocupado, setOcupado] = useState(false)
   const [error, setError] = useState('')
@@ -123,7 +123,7 @@ export default function VentanaAcceso() {
     return (
       <div className="flex flex-col gap-4 text-center">
         <p className="text-niebla">Las cuentas necesitan la base de datos, que ahora no está conectada.</p>
-        <Boton onClick={cerrar}>Entendido</Boton>
+        <Boton onClick={() => (abierta ? cerrar() : irA('contenido'))}>Entendido</Boton>
       </div>
     )
   }

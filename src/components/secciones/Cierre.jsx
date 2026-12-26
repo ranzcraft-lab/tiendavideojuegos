@@ -56,13 +56,10 @@ function Acordeon() {
   )
 }
 
-export default function Cierre() {
-  const ref = useRef(null)
-  const { abrir, irA } = useVentanas()
-  usePunteroSuave(ref)
+export function Preguntas() {
+  const { abrir } = useVentanas()
 
   return (
-    <>
       <section id="ayuda" className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-10 md:py-28 lg:grid-cols-[1.2fr_1fr]">
         <div>
           <Titulo className="mb-6">Preguntas frecuentes</Titulo>
@@ -75,7 +72,15 @@ export default function Cierre() {
           <FormularioCorreo boton="Suscribirme" alEnviar={(correo) => abrir('suscripcion', { correo })} />
         </div>
       </section>
+  )
+}
 
+export default function Cierre() {
+  const ref = useRef(null)
+  const { abrir, irA } = useVentanas()
+  usePunteroSuave(ref)
+
+  return (
       <footer
         ref={ref}
         className="pie relative overflow-hidden pt-24"
@@ -123,6 +128,5 @@ export default function Cierre() {
           </p>
         </div>
       </footer>
-    </>
   )
 }

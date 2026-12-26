@@ -118,11 +118,15 @@ export default function ModalProvider({ children }) {
     window.history.back()
   }, [])
 
-  // Cierra todas las ventanas y baja hasta una sección.
+  // Cierra todas las ventanas y abre la página de un apartado («contenido» es la portada).
   const irA = useCallback((seccion) => {
-    const bajar = () => document.getElementById(seccion)?.scrollIntoView()
-    if (nivel.current === 0) return bajar()
-    destino.current = bajar
+    const ir = () => {
+      const hash = seccion === 'contenido' ? '#/' : `#/${seccion}`
+      if ((window.location.hash || '#/') === hash) window.scrollTo({ top: 0 })
+      else window.location.hash = hash
+    }
+    if (nivel.current === 0) return ir()
+    destino.current = ir
     window.history.go(-nivel.current)
   }, [])
 
