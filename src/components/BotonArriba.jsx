@@ -1,4 +1,5 @@
 // Botón flotante para volver al inicio. Aparece al bajar más de media pantalla.
+// Va al 40 % de la altura para no chocar con la ayuda, que está abajo a la derecha.
 import { useEffect, useState } from 'react'
 import Icono from './ui/Icono.jsx'
 
@@ -20,7 +21,7 @@ export default function BotonArriba() {
   return (
     <div
       inert={!visible}
-      className={`subir fixed bottom-4 right-4 z-30 transition-[opacity,translate] duration-300 sm:bottom-6 sm:right-6 ${visible ? '' : 'pointer-events-none translate-y-4 opacity-0'}`}
+      className={`subir fixed right-3 top-[40%] z-30 transition-[opacity,translate] duration-300 sm:right-6 ${visible ? '' : 'pointer-events-none translate-y-4 opacity-0'}`}
     >
       <button
         type="button"

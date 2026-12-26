@@ -117,3 +117,17 @@ export function correoCarrito(usuario, nombres, enlace) {
 <p style="font-size:12px;color:#a0b2c9">Recibes este aviso porque lo aceptaste al registrarte.</p>`
   return enviar(usuario.correo, 'Tu carrito te espera', '¿Seguimos?', cuerpo)
 }
+
+// Consulta al técnico. Si ya la entregó N8N, aquí solo queda la copia.
+export async function correoSoporte({ asunto, texto: contenido }, porN8n) {
+  const para = process.env.SOPORTE_CORREO || 'soporte sin configurar'
+  const titulo = 'Consulta de un cliente'
+  const cuerpo = `<p style="white-space:pre-line">${texto(contenido)}</p>`
+  if (porN8n) {
+    await t.Correo.create({ para: 'N8N', asunto, html: plantilla(titulo, cuerpo, ''), estado: 'n8n' })
+    return 'n8n'
+  }
+  if (process.env.SOPORTE_CORREO) return enviar(para, asunto, titulo, cuerpo)
+  await t.Correo.create({ para, asunto, html: plantilla(titulo, cuerpo, ''), estado: 'guardado' })
+  return 'guardado'
+}

@@ -5,6 +5,7 @@ import { correoCompra, correoRecuperacion, correoCarrito, correoRegalo, correoRe
 import { resumen } from './analiticas.mjs'
 import { compras } from './biblioteca.mjs'
 import rutasComunidad, { DIAS_REEMBOLSO } from './comunidad.mjs'
+import rutasSoporte from './soporte.mjs'
 import { Fallo, exigir, entero, texto, siRepetido, historial, correoValido } from './util.mjs'
 import { extrasTop } from '../src/data/juegos.js'
 
@@ -442,6 +443,7 @@ admin('GET', '/historial', async () => ({
 }))
 
 rutasComunidad(ruta, admin)
+rutasSoporte(ruta)
 
 /* ── Avisos: rebajas de la lista de deseos y carrito ── */
 

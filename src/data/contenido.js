@@ -112,7 +112,7 @@ export const textos = {
     titulo: 'Privacidad',
     parrafos: [
       aviso,
-      'Si la maqueta está conectada a su base de datos, guarda lo que envías: nombre, correo, contraseña cifrada, pedidos, carrito, lista de deseos, suscripciones, reseñas (se publican con tu nombre de pila), solicitudes de reembolso y, si haces un regalo, el correo de quien lo recibe. Usa una cookie propia, necesaria para mantener tu sesión. Las imágenes y los tráileres de los juegos se cargan desde servidores de Steam, así que tu navegador se conecta a ellos.',
+      'Si la maqueta está conectada a su base de datos, guarda lo que envías: nombre, correo, contraseña cifrada, pedidos, carrito, lista de deseos, suscripciones, reseñas (se publican con tu nombre de pila), solicitudes de reembolso, las consultas que envías al técnico desde la ayuda (pueden pasar por una herramienta de automatización, N8N) y, si haces un regalo, el correo de quien lo recibe. Usa una cookie propia, necesaria para mantener tu sesión. Las imágenes y los tráileres de los juegos se cargan desde servidores de Steam, así que tu navegador se conecta a ellos.',
     ],
     apartados: [
       ['1. Responsable', '[Nombre o razón social], NIF [NIF], [dirección], [correo de privacidad]. Delegado de protección de datos, si lo hay: [contacto].'],

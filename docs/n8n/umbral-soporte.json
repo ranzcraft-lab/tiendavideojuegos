@@ -1,0 +1,59 @@
+{
+  "name": "Umbral · Consultas al técnico",
+  "nodes": [
+    {
+      "id": "0b6f2c1e-1c3a-4d52-9a57-4f1f7a0a1001",
+      "name": "Consulta de la tienda",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "0b6f2c1e-1c3a-4d52-9a57-4f1f7a0a1001",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "umbral-soporte",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "0b6f2c1e-1c3a-4d52-9a57-4f1f7a0a1002",
+      "name": "Correo al técnico",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [480, 300],
+      "parameters": {
+        "fromEmail": "tienda@tu-dominio.com",
+        "toEmail": "tecnico@tu-dominio.com",
+        "subject": "={{ $json.body.asunto }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body.texto }}",
+        "options": {
+          "replyTo": "={{ $json.body.correo }}"
+        }
+      }
+    },
+    {
+      "id": "0b6f2c1e-1c3a-4d52-9a57-4f1f7a0a1003",
+      "name": "Responder a la tienda",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"recibido\": true } }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Consulta de la tienda": {
+      "main": [[{ "node": "Correo al técnico", "type": "main", "index": 0 }]]
+    },
+    "Correo al técnico": {
+      "main": [[{ "node": "Responder a la tienda", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {}
+}

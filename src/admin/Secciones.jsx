@@ -194,7 +194,7 @@ export function Correos() {
 
   if (error) return <Aviso aviso={{ texto: error }} />
   if (!datos) return <p className="text-niebla">Cargando…</p>
-  const estados = { enviado: 'Enviado', guardado: 'Guardado, sin envío', error: '⚠ Falló el envío' }
+  const estados = { enviado: 'Enviado', guardado: 'Guardado, sin envío', error: '⚠ Falló el envío', n8n: 'Entregado a N8N' }
 
   return (
     <div className="flex flex-col gap-4">

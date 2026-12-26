@@ -6,6 +6,7 @@ import CuentaProvider from './context/CuentaProvider.jsx'
 import ClaveNueva from './components/ClaveNueva.jsx'
 import IntroLogo from './components/IntroLogo.jsx'
 import BotonArriba from './components/BotonArriba.jsx'
+import AsistenteAyuda from './components/AsistenteAyuda.jsx'
 import Navegacion from './components/secciones/Navegacion.jsx'
 import Hero from './components/secciones/Hero.jsx'
 import Generos from './components/secciones/Generos.jsx'
@@ -91,6 +92,7 @@ function Tienda({ ruta }) {
           )}
         </main>
         <Cierre />
+        <AsistenteAyuda />
       </ModalProvider>
     </CarritoProvider>
   )
