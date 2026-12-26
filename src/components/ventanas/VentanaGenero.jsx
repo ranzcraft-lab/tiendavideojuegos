@@ -10,7 +10,7 @@ export default function VentanaGenero({ id }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="flex items-center gap-3 text-lg">
-        <Icono nombre={genero.icono} className="size-8 text-coral" />
+        <Icono nombre={genero.icono} className="size-8 text-azul" />
         {genero.frase}
       </p>
       <ul>

@@ -7,7 +7,7 @@ import { useVentanas } from '../../context/ventanas.js'
 import { useCarrito } from '../../context/carrito.js'
 import { lanzamientos, fechaCorta } from '../../data/lanzamientos.js'
 
-const flecha = 'anima grid size-12 place-items-center rounded-xl border border-crema/25 transition-colors hover:border-coral hover:bg-coral hover:text-noche'
+const flecha = 'anima btn btn-icono grid size-12 place-items-center'
 
 export default function Lanzamientos() {
   const pista = useRef(null)
@@ -63,16 +63,16 @@ export default function Lanzamientos() {
               if (arrastre.current?.movido) e.stopPropagation()
               arrastre.current = null
             }}
-            className="cursor-grab select-none overflow-x-auto pb-4 active:cursor-grabbing [scrollbar-width:thin] [scrollbar-color:var(--color-ciruela-alta)_transparent]"
+            className="cursor-grab select-none overflow-x-auto pb-4 active:cursor-grabbing [scrollbar-width:thin] [scrollbar-color:var(--color-pizarra-alta)_transparent]"
           >
             <ol className="relative flex w-max gap-6 px-1 pt-1">
               <svg viewBox="0 0 1000 40" preserveAspectRatio="none" className="absolute inset-x-0 top-1 h-10 w-full" aria-hidden="true">
-                <path d="M0 26 Q125 4 250 26 T500 26 T750 26 T1000 26" fill="none" stroke="var(--color-ciruela-alta)" strokeWidth="3" />
+                <path d="M0 26 Q125 4 250 26 T500 26 T750 26 T1000 26" fill="none" stroke="var(--color-pizarra-alta)" strokeWidth="3" />
                 <path
                   d="M0 26 Q125 4 250 26 T500 26 T750 26 T1000 26"
                   pathLength="1"
                   fill="none"
-                  stroke="var(--color-coral)"
+                  stroke="var(--color-azul)"
                   strokeWidth="3"
                   strokeDasharray="1"
                   strokeDashoffset={1 - avance}
@@ -87,8 +87,8 @@ export default function Lanzamientos() {
                       <svg viewBox="0 0 32 40" className="h-10 w-8" aria-hidden="true">
                         <path
                           d="M3 39V16a13 13 0 0 1 26 0v23"
-                          fill={encendido ? 'var(--color-coral)' : 'var(--color-ciruela)'}
-                          stroke={encendido ? 'var(--color-durazno)' : 'var(--color-ciruela-alta)'}
+                          fill={encendido ? 'var(--color-azul)' : 'var(--color-pizarra)'}
+                          stroke={encendido ? 'var(--color-cielo)' : 'var(--color-pizarra-alta)'}
                           strokeWidth="3"
                           className="transition-[fill,stroke] duration-500"
                         />
@@ -98,14 +98,14 @@ export default function Lanzamientos() {
                       </time>
                     </div>
                     <button type="button" onClick={() => abrir('lanzamiento', { id: juego.id })} className="group anima block w-full text-left">
-                      <span className="block aspect-[16/10] overflow-hidden rounded-2xl">
+                      <span className="tarjeta-luz relative block aspect-[16/10] overflow-hidden rounded-2xl">
                         <span className="block h-full transition-transform duration-700 group-hover:scale-110">
                           <SmartImage nombre={`lanzamientos/${juego.id}`} alt="" forma="paisaje" />
                         </span>
                       </span>
                       <span className="mt-3 block font-titulo text-2xl font-extrabold">{juego.nombre}</span>
-                      <span className="block text-humo">{juego.genero}</span>
-                      <span className={`mt-2 inline-flex items-center gap-2 font-semibold ${avisos.includes(juego.id) ? 'text-hielo' : 'text-durazno'}`}>
+                      <span className="block text-niebla">{juego.genero}</span>
+                      <span className={`mt-2 inline-flex items-center gap-2 font-semibold ${avisos.includes(juego.id) ? 'text-lima' : 'text-cielo'}`}>
                         {avisos.includes(juego.id) ? 'Aviso activado' : 'Avísame'}
                         <Icono nombre={avisos.includes(juego.id) ? 'check' : 'flecha'} className="size-4" />
                       </span>

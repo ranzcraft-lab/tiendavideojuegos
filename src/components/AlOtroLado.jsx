@@ -21,28 +21,28 @@ export function Agujero({ className = '' }) {
     <svg viewBox="-200 -200 400 400" className={className} aria-hidden="true">
       <defs>
         <radialGradient id="an-halo">
-          <stop offset="0.3" stopColor="#ff4d3d" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#ff4d3d" stopOpacity="0" />
+          <stop offset="0.3" stopColor="#2f93ff" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#2f93ff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="an-disco">
-          <stop offset="0" stopColor="#ff4d3d" stopOpacity="0" />
-          <stop offset="0.25" stopColor="#ff4d3d" />
-          <stop offset="0.5" stopColor="#fbefea" />
-          <stop offset="0.75" stopColor="#ffb38a" />
-          <stop offset="1" stopColor="#ff4d3d" stopOpacity="0" />
+          <stop offset="0" stopColor="#2f93ff" stopOpacity="0" />
+          <stop offset="0.25" stopColor="#2f93ff" />
+          <stop offset="0.5" stopColor="#eef4fb" />
+          <stop offset="0.75" stopColor="#8fd0ff" />
+          <stop offset="1" stopColor="#2f93ff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <circle r="195" fill="url(#an-halo)" />
-      <g className="agujero-giro" fill="none" stroke="#ffb38a" strokeLinecap="round">
+      <g className="agujero-giro" fill="none" stroke="#8fd0ff" strokeLinecap="round">
         <circle r="150" strokeWidth="2" strokeDasharray="60 90 20 120" opacity="0.7" />
-        <circle r="128" strokeWidth="3" strokeDasharray="90 140 40 70" stroke="#ff4d3d" />
+        <circle r="128" strokeWidth="3" strokeDasharray="90 140 40 70" stroke="#2f93ff" />
         <circle r="170" strokeWidth="1.5" strokeDasharray="30 160" opacity="0.5" />
       </g>
       {/* Luz doblada por encima y por debajo */}
       <path d="M-112 0a112 112 0 0 1 224 0" fill="none" stroke="url(#an-disco)" strokeWidth="22" />
       <path d="M-92 0a92 80 0 0 0 184 0" fill="none" stroke="url(#an-disco)" strokeWidth="8" opacity="0.75" />
       <circle r="84" fill="#05020a" />
-      <circle r="87" fill="none" stroke="#fbefea" strokeWidth="3" />
+      <circle r="87" fill="none" stroke="#eef4fb" strokeWidth="3" />
       {/* Disco por delante */}
       <ellipse rx="192" ry="17" cy="6" fill="url(#an-disco)" />
     </svg>
@@ -121,7 +121,7 @@ function OtroLado({ alCerrar }) {
         <div className="entra flex h-full flex-col items-center justify-center-safe gap-5 overflow-y-auto bg-noche px-5 py-10 text-center">
           <Agujero className="w-44 shrink-0 sm:w-56" />
           <h2 className="text-[clamp(1.8rem,6vw,3.5rem)]">Has cruzado</h2>
-          <p className="max-w-md text-lg text-humo">Este es el otro lado. Elige por dónde seguir.</p>
+          <p className="max-w-md text-lg text-niebla">Este es el otro lado. Elige por dónde seguir.</p>
           <ul className="grid w-full max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
             {juegos.slice(0, 4).map((j) => (
               <li key={j.id}>

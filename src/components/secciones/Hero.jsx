@@ -39,7 +39,7 @@ function useEnPantalla(ref) {
   return aLaVista && pestanaActiva
 }
 
-const control = 'anima grid size-12 place-items-center rounded-xl border border-crema/30 bg-noche/50 backdrop-blur transition-colors hover:border-coral hover:bg-coral hover:text-noche'
+const control = 'anima btn btn-icono grid size-12 place-items-center backdrop-blur'
 
 export default function Hero() {
   const seccion = useRef(null)
@@ -170,11 +170,11 @@ export default function Hero() {
       </div>
 
       {/* Capa 2: oscurecido para leer y luz que sigue al mouse */}
-      <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(90deg,rgb(20_8_13/0.92)_0%,rgb(20_8_13/0.55)_45%,transparent_75%),linear-gradient(0deg,var(--color-noche)_0%,transparent_45%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[3] mix-blend-screen bg-[radial-gradient(38rem_circle_at_var(--px,70%)_var(--py,40%),rgb(255_77_61/0.22),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(90deg,rgb(11_16_25/0.92)_0%,rgb(11_16_25/0.55)_45%,transparent_75%),linear-gradient(0deg,var(--color-noche)_0%,transparent_45%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[3] mix-blend-screen bg-[radial-gradient(38rem_circle_at_var(--px,70%)_var(--py,40%),rgb(20_142_255/0.22),transparent_65%)]" />
 
       {!existeImagen(diapositivas[actual].imagen) && (
-        <p className="absolute right-5 top-24 z-10 rounded bg-noche/75 px-2 py-0.5 text-xs text-humo sm:right-10">
+        <p className="absolute right-5 top-24 z-10 rounded bg-noche/75 px-2 py-0.5 text-xs text-niebla sm:right-10">
           Provisional: {diapositivas[actual].imagen}
         </p>
       )}
@@ -188,14 +188,14 @@ export default function Hero() {
           aria-roledescription="diapositiva"
           aria-label={`${actual + 1} de ${total}`}
         >
-          <p className="mb-3 text-durazno">Juegos digitales, descarga inmediata</p>
+          <p className="mb-3 text-cielo">Juegos digitales, descarga inmediata</p>
           <h2 className="text-[clamp(1.9rem,6vw,4.5rem)]">{juego.nombre}</h2>
-          <p className="mt-4 max-w-md text-lg text-crema/90">{juego.frase}</p>
+          <p className="mt-4 max-w-md text-lg text-nieve/90">{juego.frase}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Boton icono="flecha" onClick={() => abrir('juego', { id: juego.id })}>
               Ver ficha
             </Boton>
-            <BotonCompra id={juego.id} variante="secundario" />
+            <BotonCompra id={juego.id} />
             <span className="px-1 font-titulo text-2xl font-extrabold">{precio(juego.precio)}</span>
           </div>
         </div>
@@ -237,15 +237,15 @@ export default function Hero() {
                 aria-label={`Ver ${juegoPorId(d.juego).nombre}`}
                 className="group flex h-12 w-16 items-center transition-[width] duration-300 hover:w-24 focus-visible:w-24 sm:w-24 sm:hover:w-36 sm:focus-visible:w-36"
               >
-                <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-crema/25 transition-[height,background-color] duration-300 group-hover:h-3 group-hover:bg-crema/35 group-focus-visible:h-3">
+                <span className="relative block h-1.5 w-full overflow-hidden rounded-full bg-nieve/25 transition-[height,background-color] duration-300 group-hover:h-3 group-hover:bg-nieve/35 group-focus-visible:h-3">
                   <span
                     ref={(el) => {
                       barras.current[i] = el
                     }}
-                    className={`block h-full origin-left bg-coral ${reducido && i === actual ? '' : 'scale-x-0'}`}
+                    className={`block h-full origin-left bg-azul ${reducido && i === actual ? '' : 'scale-x-0'}`}
                   />
                   {/* Brillo que sigue al puntero */}
-                  <span className="absolute inset-0 bg-[radial-gradient(2.5rem_circle_at_var(--x,50%)_50%,var(--color-crema),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-80" />
+                  <span className="absolute inset-0 bg-[radial-gradient(2.5rem_circle_at_var(--x,50%)_50%,var(--color-nieve),transparent_70%)] opacity-0 transition-opacity duration-300 group-hover:opacity-80" />
                 </span>
               </button>
             </li>

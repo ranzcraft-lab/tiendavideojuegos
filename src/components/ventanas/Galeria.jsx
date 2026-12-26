@@ -17,7 +17,7 @@ export default function Galeria({ capturas, nombre }) {
             aria-label={`Ver captura ${i + 1}`}
             aria-pressed={actual === i}
             onClick={() => setActual(i)}
-            className="w-24 shrink-0 overflow-hidden rounded-lg border-2 border-transparent opacity-60 transition-opacity hover:opacity-100 aria-pressed:border-coral aria-pressed:opacity-100"
+            className="w-24 shrink-0 overflow-hidden rounded-lg border-2 border-transparent opacity-60 transition-opacity hover:opacity-100 aria-pressed:border-azul aria-pressed:opacity-100"
           >
             <img src={miniatura(url)} alt="" loading="lazy" className="aspect-video w-full object-cover" />
           </button>

@@ -80,7 +80,7 @@ export default function IntroLogo() {
       <p className={`font-titulo text-4xl font-extrabold transition-[opacity,translate] duration-700 sm:text-6xl ${nombre ? '' : 'translate-y-3 opacity-0'}`}>
         {marca.nombre}
       </p>
-      <button type="button" onClick={terminar} className="absolute bottom-6 right-6 min-h-11 rounded-xl border border-crema/35 px-5 font-semibold hover:bg-crema/10">
+      <button type="button" onClick={terminar} className="absolute bottom-6 right-6 min-h-11 rounded-xl border border-nieve/35 px-5 font-semibold hover:bg-nieve/10">
         Saltar
       </button>
     </div>

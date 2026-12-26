@@ -27,7 +27,7 @@ export default function Trailer({ video, cartel, nombre }) {
     }
   }, [video])
 
-  if (fallo) return <p className="rounded-xl border border-crema/15 p-4 text-humo">El tráiler no se pudo cargar. Está en la página del juego en Steam.</p>
+  if (fallo) return <p className="rounded-xl border border-nieve/15 p-4 text-niebla">El tráiler no se pudo cargar. Está en la página del juego en Steam.</p>
 
   return <video ref={nodo} controls playsInline preload="none" poster={cartel ?? undefined} aria-label={`Tráiler de ${nombre}`} className="aspect-video w-full rounded-xl bg-noche" />
 }

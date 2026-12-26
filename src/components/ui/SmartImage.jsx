@@ -47,7 +47,7 @@ export default function SmartImage({ nombre, alt, forma, etiqueta, foco, perezos
     <div className={`relative h-full w-full ${className}`} role={alt ? 'img' : undefined} aria-label={alt || undefined}>
       <ArteProvisional semilla={nombre} forma={forma} className="h-full w-full" />
       {etiqueta && (
-        <span className={`absolute rounded bg-noche/75 px-2 py-0.5 text-xs text-humo ${etiqueta}`}>
+        <span className={`absolute rounded bg-noche/75 px-2 py-0.5 text-xs text-niebla ${etiqueta}`}>
           Provisional: {nombre}
         </span>
       )}

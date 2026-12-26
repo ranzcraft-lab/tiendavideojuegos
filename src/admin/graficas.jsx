@@ -1,8 +1,8 @@
-// Gráficas en SVG. Colores comprobados sobre el fondo ciruela: actual = coral, anterior = verde azulado.
+// Gráficas en SVG. Colores comprobados sobre el fondo pizarra: actual = azul, anterior = ámbar.
 import { useEffect, useRef, useState } from 'react'
 
-export const colorActual = '#ff4d3d'
-export const colorAnterior = '#2ba3bb'
+export const colorActual = '#2f93ff'
+export const colorAnterior = '#c98500'
 
 function useAncho() {
   const ref = useRef(null)
@@ -43,7 +43,7 @@ export function Lineas({ datos, series, formato, titulo }) {
 
   return (
     <div ref={ref} className="relative">
-      <ul className="mb-2 flex flex-wrap gap-4 text-sm text-humo">
+      <ul className="mb-2 flex flex-wrap gap-4 text-sm text-niebla">
         {series.map((s) => (
           <li key={s.nombre} className="flex items-center gap-2">
             <span className="h-0.5 w-4" style={{ background: s.color }} />
@@ -69,20 +69,20 @@ export function Lineas({ datos, series, formato, titulo }) {
       >
         {[0, 0.5, 1].map((f) => (
           <g key={f}>
-            <line x1={m.izq} x2={ancho - m.der} y1={y(maximo * f)} y2={y(maximo * f)} stroke="#fbefea" strokeOpacity={f ? 0.1 : 0.3} />
-            <text x={m.izq - 8} y={y(maximo * f) + 4} textAnchor="end" fontSize="12" fill="#c9a9a6">
+            <line x1={m.izq} x2={ancho - m.der} y1={y(maximo * f)} y2={y(maximo * f)} stroke="#eef4fb" strokeOpacity={f ? 0.1 : 0.3} />
+            <text x={m.izq - 8} y={y(maximo * f) + 4} textAnchor="end" fontSize="12" fill="#a0b2c9">
               {corto(maximo * f)}
             </text>
           </g>
         ))}
         {datos.map((d, i) =>
           (datos.length - 1 - i) % cadaCuanto === 0 ? (
-            <text key={i} x={x(i)} y={alto - 8} textAnchor={i === datos.length - 1 ? 'end' : 'middle'} fontSize="12" fill="#c9a9a6">
+            <text key={i} x={x(i)} y={alto - 8} textAnchor={i === datos.length - 1 ? 'end' : 'middle'} fontSize="12" fill="#a0b2c9">
               {d.etiqueta}
             </text>
           ) : null,
         )}
-        {punto !== null && <line x1={x(punto)} x2={x(punto)} y1={m.arr} y2={alto - m.aba} stroke="#fbefea" strokeOpacity="0.45" />}
+        {punto !== null && <line x1={x(punto)} x2={x(punto)} y1={m.arr} y2={alto - m.aba} stroke="#eef4fb" strokeOpacity="0.45" />}
         {series.map((s, n) => (
           <polyline
             key={s.nombre}
@@ -95,19 +95,19 @@ export function Lineas({ datos, series, formato, titulo }) {
           />
         ))}
         {punto !== null &&
-          series.map((s, n) => <circle key={s.nombre} cx={x(punto)} cy={y(datos[punto].valores[n])} r="4.5" fill={s.color} stroke="#241019" strokeWidth="2" />)}
+          series.map((s, n) => <circle key={s.nombre} cx={x(punto)} cy={y(datos[punto].valores[n])} r="4.5" fill={s.color} stroke="#131c2b" strokeWidth="2" />)}
       </svg>
       {punto !== null && (
         <div
-          className="pointer-events-none absolute top-8 z-10 rounded-lg border border-crema/20 bg-noche px-3 py-2 text-sm shadow-lg"
+          className="pointer-events-none absolute top-8 z-10 rounded-lg border border-nieve/20 bg-noche px-3 py-2 text-sm shadow-lg"
           style={x(punto) > ancho / 2 ? { right: ancho - x(punto) + 10 } : { left: x(punto) + 10 }}
         >
-          <p className="text-humo">{datos[punto].etiqueta}</p>
+          <p className="text-niebla">{datos[punto].etiqueta}</p>
           {series.map((s, n) => (
             <p key={s.nombre} className="flex items-center gap-2 whitespace-nowrap">
               <span className="h-0.5 w-3" style={{ background: s.color }} />
               <strong>{formato(datos[punto].valores[n])}</strong>
-              <span className="text-humo">{s.nombre}</span>
+              <span className="text-niebla">{s.nombre}</span>
             </p>
           ))}
         </div>
@@ -119,7 +119,7 @@ export function Lineas({ datos, series, formato, titulo }) {
 /** filas: [{ nombre, valor, detalle }] */
 export function Barras({ filas, formato, vacio }) {
   const maximo = Math.max(1, ...filas.map((f) => f.valor))
-  if (!filas.length) return <p className="py-6 text-center text-humo">{vacio}</p>
+  if (!filas.length) return <p className="py-6 text-center text-niebla">{vacio}</p>
 
   return (
     <ul className="flex flex-col gap-2">
@@ -129,7 +129,7 @@ export function Barras({ filas, formato, vacio }) {
           <span className="block h-4">
             <span className="block h-full rounded-r group-hover:brightness-125" style={{ width: `${(f.valor / maximo) * 100}%`, background: colorActual }} />
           </span>
-          <span className="tabular-nums text-humo">{formato(f.valor)}</span>
+          <span className="tabular-nums text-niebla">{formato(f.valor)}</span>
         </li>
       ))}
     </ul>

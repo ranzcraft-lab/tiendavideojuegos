@@ -10,13 +10,13 @@ function Ficha({ icono, frase, detalle }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="flex items-center gap-3 text-lg">
-        <Icono nombre={icono} className="size-10 text-coral" />
+        <Icono nombre={icono} className="size-10 text-azul" />
         {frase}
       </p>
       <ul className="flex flex-col gap-2">
         {detalle.map((linea) => (
           <li key={linea} className="flex gap-3">
-            <Icono nombre="check" className="mt-1 size-5 text-durazno" />
+            <Icono nombre="check" className="mt-1 size-5 text-cielo" />
             {linea}
           </li>
         ))}
@@ -59,13 +59,13 @@ export function VentanaTexto({ clave }) {
   return (
     <div className="flex max-w-[65ch] flex-col gap-3">
       {parrafos.map((parrafo) => (
-        <p key={parrafo} className="text-humo">
+        <p key={parrafo} className="text-niebla">
           {parrafo}
         </p>
       ))}
       {apartados.map(([titulo, texto]) => (
         <div key={titulo}>
-          <h3 className="mb-1 text-base text-durazno">{titulo}</h3>
+          <h3 className="mb-1 text-base text-cielo">{titulo}</h3>
           <p>{texto}</p>
         </div>
       ))}
@@ -87,10 +87,10 @@ export function VentanaSuscripcion({ correo }) {
 
   return (
     <div className="flex flex-col items-center gap-4 py-4 text-center" role="status">
-      <Icono nombre="check" className="size-14 text-hielo" />
+      <Icono nombre="check" className="size-14 text-lima" />
       {estado === 'enviando' && <p>Un momento…</p>}
       {estado === 'guardado' && <p>Listo. Apuntamos {correo} para las ofertas.</p>}
-      {estado === 'demo' && <p className="text-humo">Es una demostración: no se ha guardado ni enviado nada.</p>}
+      {estado === 'demo' && <p className="text-niebla">Es una demostración: no se ha guardado ni enviado nada.</p>}
       {!['enviando', 'guardado', 'demo'].includes(estado) && <p role="alert">{estado}</p>}
       <Boton onClick={cerrar}>Volver</Boton>
     </div>

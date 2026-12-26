@@ -1,4 +1,4 @@
-// Única sección clara: bloque durazno con la imagen en arco que rompe el borde.
+// Única sección clara: bloque claro con la imagen en arco que rompe el borde.
 import { useEffect, useState } from 'react'
 import SmartImage from '../ui/SmartImage.jsx'
 import Boton from '../ui/Boton.jsx'
@@ -38,13 +38,13 @@ function CuentaAtras() {
   return (
     <div role="timer" aria-label={`Quedan ${tiempo.días} días y ${tiempo.horas} horas`} className="flex w-full max-w-sm gap-1.5 sm:gap-3">
       {Object.entries(tiempo).map(([unidad, valor]) => (
-        <div key={unidad} aria-hidden="true" className="min-w-0 flex-1 rounded-xl bg-noche pb-2 pt-4 text-center text-crema">
+        <div key={unidad} aria-hidden="true" className="min-w-0 flex-1 rounded-xl bg-noche pb-2 pt-4 text-center text-nieve">
           <span className="block font-titulo text-2xl font-extrabold tabular-nums [perspective:200px] sm:text-3xl">
             <span key={valor} className="girar inline-block">
               {String(valor).padStart(2, '0')}
             </span>
           </span>
-          <span className="text-sm text-humo">{unidad}</span>
+          <span className="text-sm text-niebla">{unidad}</span>
         </div>
       ))}
     </div>
@@ -60,7 +60,7 @@ export default function Oferta() {
 
   return (
     <section id="oferta" className="sobre-claro mx-auto max-w-7xl px-5 py-28 sm:px-10">
-      <div className="grid items-center gap-8 rounded-[2.5rem] bg-durazno px-6 text-noche sm:px-12 lg:grid-cols-[1.1fr_1fr]">
+      <div className="grid items-center gap-8 rounded-[2.5rem] bg-cielo px-6 text-noche sm:px-12 lg:grid-cols-[1.1fr_1fr]">
         <div data-aos="fade-right" className="flex min-w-0 flex-col items-start gap-6 pt-10 lg:py-16">
           <p className="font-semibold">Oferta de la semana (ejemplo)</p>
           <h2 className="text-[clamp(1.5rem,3.5vw,2.75rem)]">
@@ -75,8 +75,7 @@ export default function Oferta() {
           <div className="flex flex-wrap items-center gap-3">
             <BotonCompra id={juego.id} variante="oscuro" texto="Aprovechar la oferta" />
             <Boton
-              variante="secundario"
-              className="!border-noche/50 !bg-transparent !text-noche hover:!bg-noche/10"
+              variante="claro"
               onClick={() => abrir('juego', { id: juego.id })}
             >
               Ver ficha
@@ -101,10 +100,10 @@ export default function Oferta() {
           <svg viewBox="0 0 100 100" className="pointer-events-none absolute -left-2 bottom-8 size-28 sm:size-32 lg:-left-10" aria-hidden="true">
             <path
               className="origin-center animate-[spin_18s_linear_infinite]"
-              fill="var(--color-coral)"
+              fill="var(--color-azul)"
               d="M50 2 61 12 75 8 79 22 93 27 88 40 98 50 88 61 92 75 78 79 73 93 60 88 50 98 39 88 25 92 21 78 7 73 12 60 2 50 12 39 8 25 22 21 27 7 40 12Z"
             />
-            <text x="50" y="59" textAnchor="middle" fontSize="24" fontWeight="800" fill="var(--color-noche)" fontFamily="var(--font-titulo)">
+            <text x="50" y="59" textAnchor="middle" fontSize="24" fontWeight="800" fill="#fff" fontFamily="var(--font-titulo)">
               -{porciento}%
             </text>
           </svg>

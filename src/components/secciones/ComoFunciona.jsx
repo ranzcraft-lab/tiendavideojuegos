@@ -11,7 +11,7 @@ export default function ComoFunciona() {
   const { abrir } = useVentanas()
 
   return (
-    <section id="como-funciona" className="bg-ciruela/45 py-20 md:py-28">
+    <section id="como-funciona" className="bg-pizarra/45 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <Titulo className="mb-12 text-center [&>p]:mx-auto" sub="Tres pasos entre tú y la primera partida.">
           Cómo funciona
@@ -24,12 +24,12 @@ export default function ComoFunciona() {
               pathLength="1"
               d="M0 140 C80 140 110 60 200 60 C340 60 440 140 600 140 C760 140 860 60 1000 60 C1090 60 1130 120 1200 120"
               fill="none"
-              stroke="var(--color-coral)"
+              stroke="var(--color-azul)"
               strokeWidth="3"
               strokeLinecap="round"
             />
           </svg>
-          <span aria-hidden="true" className="absolute bottom-10 left-9 top-4 w-0.5 bg-coral/60 lg:hidden" />
+          <span aria-hidden="true" className="absolute bottom-10 left-9 top-4 w-0.5 bg-azul/60 lg:hidden" />
 
           <ol className="relative grid gap-10 lg:grid-cols-3 lg:gap-6">
             {pasos.map((paso, i) => (
@@ -39,13 +39,13 @@ export default function ComoFunciona() {
                   onClick={() => abrir('paso', { id: paso.id })}
                   className="anima group flex w-full items-start gap-5 text-left lg:flex-col lg:items-center lg:text-center"
                 >
-                  <span className="relative grid size-[4.5rem] shrink-0 place-items-center rounded-2xl border-2 border-coral bg-noche text-durazno transition-[background-color,color,translate] duration-300 group-hover:-translate-y-1 group-hover:bg-coral group-hover:text-noche">
+                  <span className="relative grid size-[4.5rem] shrink-0 place-items-center rounded-2xl border-2 border-azul bg-noche text-cielo transition-[background-color,color,translate] duration-300 group-hover:-translate-y-1 group-hover:bg-azul group-hover:text-white">
                     <Icono nombre={paso.icono} className="size-9" />
                   </span>
                   <span>
-                    <span className="block text-durazno">Paso {i + 1}</span>
+                    <span className="block text-cielo">Paso {i + 1}</span>
                     <span className="block font-titulo text-2xl font-extrabold">{paso.nombre}</span>
-                    <span className="block text-humo">{paso.frase}</span>
+                    <span className="block text-niebla">{paso.frase}</span>
                   </span>
                 </button>
               </li>

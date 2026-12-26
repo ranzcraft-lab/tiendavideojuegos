@@ -75,7 +75,7 @@ export default function App() {
       {token ? (
         <ClaveNueva token={token} />
       ) : hash === '#/admin' ? (
-        <Suspense fallback={<p className="p-10 text-center text-humo">Cargando…</p>}>
+        <Suspense fallback={<p className="p-10 text-center text-niebla">Cargando…</p>}>
           <CarritoProvider>
             <ModalProvider>
               <Panel />

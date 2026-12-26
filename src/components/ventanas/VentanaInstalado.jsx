@@ -19,12 +19,12 @@ export default function VentanaInstalado({ id }) {
       <div className="aspect-[16/9] overflow-hidden rounded-2xl">
         <SmartImage nombre={`cabecera/${juego.id}`} alt="" forma="paisaje" />
       </div>
-      <p className="text-humo">
+      <p className="text-niebla">
         {progreso === 100 ? 'Instalado' : progreso === undefined ? 'Sin instalar' : `Descargando, ${progreso} %`} · {horas[id] ?? 0} horas jugadas
       </p>
       <p>{juego.frase}</p>
       {progreso === 100 ? (
-        <p className="rounded-xl border border-hielo/50 p-3 text-hielo">En la tienda real, el juego se abriría ahora. Esto es una demostración.</p>
+        <p className="rounded-xl border border-lima/50 p-3 text-lima">En la tienda real, el juego se abriría ahora. Esto es una demostración.</p>
       ) : (
         <Boton icono="descarga" disabled={progreso !== undefined} onClick={() => descargar(id)}>
           {progreso === undefined ? 'Descargar' : 'Descargando…'}

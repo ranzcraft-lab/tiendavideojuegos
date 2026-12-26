@@ -27,7 +27,7 @@ export default function BotonArriba() {
         onClick={subir}
         aria-label="Volver al inicio"
         title="Volver al inicio"
-        className="anima grid size-12 place-items-center rounded-xl border-2 border-noche bg-coral text-white shadow-lg shadow-black/40 transition-[background-color,translate] duration-300 hover:-translate-y-1 hover:bg-[#c9301f] focus-visible:bg-[#c9301f]"
+        className="anima btn btn-azul grid size-12 place-items-center"
       >
         <Icono nombre="arriba" className="size-6" />
       </button>

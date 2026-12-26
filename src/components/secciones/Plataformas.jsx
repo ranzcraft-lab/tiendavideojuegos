@@ -17,8 +17,8 @@ function Accesorio({ visible, children }) {
   return (
     <g
       className={`transition-[opacity,transform] duration-500 ${visible ? 'opacity-100' : 'translate-y-4 opacity-0'}`}
-      fill="var(--color-ciruela-alta)"
-      stroke="var(--color-durazno)"
+      fill="var(--color-pizarra-alta)"
+      stroke="var(--color-cielo)"
       strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -43,10 +43,10 @@ function Dispositivo({ tipo }) {
       </Accesorio>
 
       <g className="transition-transform duration-700 ease-[cubic-bezier(0.34,1.3,0.5,1)] [transform-origin:300px_160px]" style={{ transform: pantalla[tipo] }}>
-        <rect x="100" y="40" width="400" height="240" rx="18" fill="var(--color-noche)" stroke="var(--color-crema)" strokeWidth="6" />
-        <path d="M240 266V150a60 60 0 0 1 120 0v116Z" fill="var(--color-coral)" />
-        <path d="M222 266V150a78 78 0 0 1 156 0v116" fill="none" stroke="var(--color-ciruela-alta)" strokeWidth="14" />
-        <path d="M110 268 200 225 262 262 345 232 420 262 490 240V268Z" fill="var(--color-ciruela)" />
+        <rect x="100" y="40" width="400" height="240" rx="18" fill="var(--color-noche)" stroke="var(--color-nieve)" strokeWidth="6" />
+        <path d="M240 266V150a60 60 0 0 1 120 0v116Z" fill="var(--color-azul)" />
+        <path d="M222 266V150a78 78 0 0 1 156 0v116" fill="none" stroke="var(--color-pizarra-alta)" strokeWidth="14" />
+        <path d="M110 268 200 225 262 262 345 232 420 262 490 240V268Z" fill="var(--color-pizarra)" />
         <circle cx="300" cy="222" r="9" fill="var(--color-noche)" />
         <path d="M300 230q14 4 17 40h-34q3-36 17-40" fill="var(--color-noche)" />
       </g>
@@ -73,7 +73,7 @@ export default function Plataformas() {
   const actual = plataformas.find((p) => p.id === tipo)
 
   return (
-    <section id="plataformas" className="bg-[radial-gradient(50rem_30rem_at_50%_55%,rgb(255_77_61/0.12),transparent)] py-20 md:py-28">
+    <section id="plataformas" className="bg-[radial-gradient(50rem_30rem_at_50%_55%,rgb(20_142_255/0.12),transparent)] py-20 md:py-28">
       <div className="mx-auto max-w-4xl px-5 text-center sm:px-10">
         <Titulo className="[&>p]:mx-auto" sub={<span role="status">{actual.frase}</span>}>
           Juega donde quieras
@@ -97,7 +97,7 @@ export default function Plataformas() {
               type="button"
               aria-pressed={tipo === p.id}
               onClick={() => setTipo(p.id)}
-              className="anima flex min-h-12 items-center gap-2 rounded-xl border border-crema/20 px-5 transition-colors hover:border-crema aria-pressed:border-hielo aria-pressed:bg-hielo/10 aria-pressed:text-hielo"
+              className="anima btn btn-chip flex min-h-12 items-center gap-2 px-5"
             >
               <Icono nombre={p.icono} />
               {p.nombre}

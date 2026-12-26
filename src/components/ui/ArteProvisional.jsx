@@ -44,26 +44,26 @@ export default function ArteProvisional({ semilla, forma = 'vertical', className
     >
       <defs>
         <linearGradient id={`${id}c`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#14080d" />
-          <stop offset="0.7" stopColor={r() > 0.5 ? '#4a1620' : '#3a1530'} />
-          <stop offset="1" stopColor="#14080d" />
+          <stop offset="0" stopColor="#0b1019" />
+          <stop offset="0.7" stopColor={r() > 0.5 ? '#14335a' : '#1b2a55'} />
+          <stop offset="1" stopColor="#0b1019" />
         </linearGradient>
         <radialGradient id={`${id}l`} cx="0.5" cy="0.75" r="0.75">
-          <stop offset="0" stopColor="#ffb38a" />
-          <stop offset="0.45" stopColor="#ff4d3d" />
-          <stop offset="1" stopColor="#5c1422" />
+          <stop offset="0" stopColor="#8fd0ff" />
+          <stop offset="0.45" stopColor="#0d72da" />
+          <stop offset="1" stopColor="#0a2748" />
         </radialGradient>
       </defs>
       <rect width={ancho} height={alto} fill={`url(#${id}c)`} />
       {Array.from({ length: 40 }, (_, i) => (
-        <circle key={i} cx={r() * ancho} cy={r() * alto * 0.7} r={1 + r() * 3} fill="#ffb38a" opacity={0.2 + r() * 0.6} />
+        <circle key={i} cx={r() * ancho} cy={r() * alto * 0.7} r={1 + r() * 3} fill="#8fd0ff" opacity={0.2 + r() * 0.6} />
       ))}
-      <path d={colina(r, ancho, alto, alto * 0.68, alto * 0.22)} fill="#35101c" />
+      <path d={colina(r, ancho, alto, alto * 0.68, alto * 0.22)} fill="#10233d" />
       <path d={`${puerta(radio)} Z`} fill={`url(#${id}l)`} />
-      <path d={puerta(radio * 1.16)} fill="none" stroke="#1d0a11" strokeWidth={radio * 0.3} />
-      <path d={puerta(radio * 1.33)} fill="none" stroke="#8fe3f2" strokeWidth="3" opacity="0.55" />
-      <path d={colina(r, ancho, alto, suelo + alto * 0.02, alto * 0.07)} fill="#14080d" />
-      <g transform={`translate(${x} ${suelo - figura})`} fill="#14080d" stroke="#8fe3f2" strokeWidth="2">
+      <path d={puerta(radio * 1.16)} fill="none" stroke="#070b12" strokeWidth={radio * 0.3} />
+      <path d={puerta(radio * 1.33)} fill="none" stroke="#b4e65c" strokeWidth="3" opacity="0.55" />
+      <path d={colina(r, ancho, alto, suelo + alto * 0.02, alto * 0.07)} fill="#0b1019" />
+      <g transform={`translate(${x} ${suelo - figura})`} fill="#0b1019" stroke="#b4e65c" strokeWidth="2">
         <circle cx="0" cy={figura * 0.1} r={figura * 0.11} />
         <path
           d={`M0 ${figura * 0.22} q${figura * 0.2} ${figura * 0.06} ${figura * 0.24} ${figura * 0.8} h${-figura * 0.5} q${figura * 0.06} ${-figura * 0.74} ${figura * 0.26} ${-figura * 0.8}z`}

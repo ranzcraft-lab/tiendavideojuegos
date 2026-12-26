@@ -28,20 +28,33 @@ Tienda de videojuegos digitales. Maqueta interactiva en **React + Tailwind CSS**
 2. Las ventanas emergentes, que se abren como un arco desde el punto donde haces clic.
 3. Las imágenes, que siempre incluyen un arco o puerta.
 
-### Paleta «Brasa y hielo»
+### Paleta «Nexo» (inspirada en Battle.net y Steam)
 
-| Nombre | Color | Uso | Contraste sobre el fondo |
-|---|---|---|---|
-| `noche` | `#14080D` | Fondo de la página | — |
-| `ciruela` | `#241019` | Paneles y ventanas | — |
-| `ciruela-alta` | `#351824` | Superficie elevada, hover | — |
-| `coral` | `#FF4D3D` | Botón principal y acentos | ≈ 6:1 |
-| `durazno` | `#FFB38A` | Sección de oferta, precios rebajados | ≈ 11:1 |
-| `hielo` | `#8FE3F2` | Foco del teclado, selección, «en tu biblioteca» | ≈ 13:1 |
-| `crema` | `#FBEFEA` | Texto principal | ≈ 17:1 |
-| `humo` | `#C9A9A6` | Texto secundario | ≈ 9:1 |
+Sustituye a «Brasa y hielo». Las imágenes propias y el logo siguen con sus tonos cálidos.
 
-Reglas: los botones coral llevan texto `noche` (en blanco no llegan a 4.5:1). Sin degradados morados ni brillos neón. El color nunca es la única señal: los estados llevan además icono o texto.
+| Nombre | Color | Uso |
+|---|---|---|
+| `noche` | `#0B1019` | Fondo de la página |
+| `pizarra` | `#131C2B` | Paneles y ventanas |
+| `pizarra-alta` | `#1E2B41` | Superficie elevada |
+| `azul` | `#0D72DA` | Acción principal (letra blanca) |
+| `cielo` | `#8FD0FF` | Enlaces, acentos, sección de oferta |
+| `lima` | `#B4E65C` | Foco del teclado, «en tu biblioteca» |
+| `nieve` | `#EEF4FB` | Texto principal |
+| `niebla` | `#A0B2C9` | Texto secundario |
+
+### Botones y efectos
+
+Todos usan `.btn` (definido en `src/index.css`): esquinas de 6 px, luz que sigue al puntero, se elevan al pasar y se hunden al pulsar.
+
+| Variante | Dónde | Al pasar el puntero |
+|---|---|---|
+| `.btn-azul` | Acción principal y barra | Destello que cruza y resplandor azul |
+| `.btn-comprar` | Añadir al carrito, pagar, regalar | Destello y resplandor verde |
+| `.btn-suave` / `.btn-claro` | Secundarios | El color entra barriendo desde la izquierda |
+| `.btn-icono` | Cerrar, flechas, deseos | Borde encendido y el icono crece |
+| `.btn-chip` | Filtros y pestañas | Raya que crece por debajo |
+| `.tarjeta-luz` | Tarjetas de juegos | Borde de luz que sigue al puntero |
 
 ### Tipografía
 

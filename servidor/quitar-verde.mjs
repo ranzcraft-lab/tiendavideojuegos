@@ -32,7 +32,7 @@ mkdirSync(ruta('public'), { recursive: true })
 // Copia pública: la usa la vista de correos del panel.
 await sharp(recortado).resize({ width: 220 }).png().toFile(ruta('public/logo-correo.png'))
 const marca = await sharp(recortado).resize({ width: 60 }).toBuffer()
-await sharp(Buffer.from('<svg width="64" height="64"><rect width="64" height="64" rx="14" fill="#14080d"/></svg>'))
+await sharp(Buffer.from('<svg width="64" height="64"><rect width="64" height="64" rx="14" fill="#0b1019"/></svg>'))
   .composite([{ input: marca }])
   .png()
   .toFile(ruta('public/favicon.png'))

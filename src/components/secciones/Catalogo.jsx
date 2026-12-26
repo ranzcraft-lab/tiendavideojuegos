@@ -41,12 +41,12 @@ function Tarjeta({ juego, grande }) {
     <article
       onPointerMove={inclinar}
       onPointerLeave={enderezar}
-      className={`group relative h-full overflow-hidden rounded-2xl bg-ciruela transition-transform duration-200 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] `}
+      className={`tarjeta-luz group relative h-full overflow-hidden rounded-2xl bg-pizarra transition-transform duration-200 [transform:perspective(900px)_rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] `}
     >
       <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
         <SmartImage nombre={`juegos/${juego.id}`} alt="" />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(20_8_13/0.97),rgb(20_8_13/0.55)_38%,transparent_65%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(11_16_25/0.97),rgb(11_16_25/0.55)_38%,transparent_65%)]" />
       <button
         type="button"
         onClick={() => abrir('juego', { id: juego.id })}
@@ -55,11 +55,11 @@ function Tarjeta({ juego, grande }) {
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5">
         <h3 className={grande ? 'text-2xl sm:text-4xl' : 'text-lg sm:text-xl'}>{juego.nombre}</h3>
-        <p className="truncate text-sm text-humo">{juego.generos.map(nombreGenero).join(' · ')}</p>
+        <p className="truncate text-sm text-niebla">{juego.generos.map(nombreGenero).join(' · ')}</p>
         <div className="mt-2 flex items-center justify-between gap-2 transition-[opacity,translate] duration-300 [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
-          <span className="font-titulo text-lg font-extrabold text-durazno">{precio(precioFinal(juego))}</span>
+          <span className="font-titulo text-lg font-extrabold text-cielo">{precio(precioFinal(juego))}</span>
           {tengo ? (
-            <span className="text-sm font-semibold text-hielo">Lo tienes</span>
+            <span className="text-sm font-semibold text-lima">Lo tienes</span>
           ) : (
             <button
               type="button"
@@ -68,7 +68,7 @@ function Tarjeta({ juego, grande }) {
                 abrir('carrito')
               }}
               aria-label={enBolsa ? `${juego.nombre} ya está en el carrito` : `Añadir ${juego.nombre} al carrito`}
-              className="anima pointer-events-auto grid size-11 shrink-0 place-items-center rounded-xl bg-coral text-noche transition-colors hover:bg-durazno"
+              className="anima btn btn-comprar pointer-events-auto grid size-11 shrink-0 place-items-center"
             >
               <Icono nombre={enBolsa ? 'check' : 'bolsa'} className="size-5" />
             </button>
@@ -89,7 +89,7 @@ export default function Catalogo() {
   }, [filtro])
 
   return (
-    <section id="catalogo" className="bg-ciruela/45 py-20 md:py-28">
+    <section id="catalogo" className="bg-pizarra/45 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <Titulo>{juegos.length === 8 ? 'Ocho' : 'Nuestros'} mundos para empezar</Titulo>
@@ -100,7 +100,7 @@ export default function Catalogo() {
                 type="button"
                 aria-pressed={filtro === f.id}
                 onClick={() => setFiltro(f.id)}
-                className="min-h-11 rounded-xl border border-crema/20 px-4 transition-colors hover:border-crema aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:font-semibold aria-pressed:text-noche"
+                className="btn btn-chip min-h-11 px-4"
               >
                 {f.nombre}
               </button>

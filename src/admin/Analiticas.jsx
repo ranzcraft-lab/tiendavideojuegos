@@ -13,10 +13,10 @@ const periodos = [
 function Cifra({ titulo, valor, antes, formato = String }) {
   const cambio = antes ? Math.round(((valor - antes) / antes) * 100) : null
   return (
-    <div className="rounded-2xl border border-crema/10 bg-ciruela p-4">
-      <p className="text-sm text-humo">{titulo}</p>
+    <div className="rounded-2xl border border-nieve/10 bg-pizarra p-4">
+      <p className="text-sm text-niebla">{titulo}</p>
       <p className="text-2xl font-bold sm:text-3xl">{formato(valor)}</p>
-      <p className="text-sm text-humo">
+      <p className="text-sm text-niebla">
         {cambio === null ? 'Sin periodo anterior' : `${cambio >= 0 ? '▲ sube' : '▼ baja'} ${Math.abs(cambio)} % · antes ${formato(antes)}`}
       </p>
     </div>
@@ -30,7 +30,7 @@ export default function Analiticas() {
   const { datos, error } = useDatos(`/admin/resumen?periodo=${periodo}`)
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
 
   const { totales, serie, juegos, generos, alertas } = datos
   const centavos = (n) => dolares(n / 100)
@@ -48,15 +48,15 @@ export default function Analiticas() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Periodo">
         {periodos.map((p) => (
-          <button key={p.id} type="button" aria-pressed={periodo === p.id} onClick={() => setPeriodo(p.id)} className={`${botonChico} aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:text-noche`}>
+          <button key={p.id} type="button" aria-pressed={periodo === p.id} onClick={() => setPeriodo(p.id)} className={`${botonChico}`}>
             {p.nombre}
           </button>
         ))}
-        <span className="text-sm text-humo">{rango}, comparado con el periodo anterior</span>
+        <span className="text-sm text-niebla">{rango}, comparado con el periodo anterior</span>
       </div>
 
       {alertas.length > 0 && (
-        <p role="status" className="rounded-xl border border-coral p-3">
+        <p role="status" className="rounded-xl border border-azul p-3">
           <strong>Claves por agotarse:</strong> {alertas.map((a) => `${a.nombre} (${a.quedan})`).join(', ')}.
         </p>
       )}
@@ -73,7 +73,7 @@ export default function Analiticas() {
         <Cifra titulo={`Registros nuevos (${totales.usuarios} en total)`} valor={totales.registros} antes={totales.registrosAntes} />
       </div>
 
-      <p className="text-sm text-humo">
+      <p className="text-sm text-niebla">
         Reembolsos aprobados en el periodo: {totales.reembolsos} ({centavos(totales.reembolsado)}). Las ventas se muestran antes de restarlos.
       </p>
 
@@ -110,9 +110,9 @@ export default function Analiticas() {
       </Caja>
 
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Medida de las barras">
-        <span className="text-sm text-humo">Ordenar por</span>
+        <span className="text-sm text-niebla">Ordenar por</span>
         {['unidades', 'ventas'].map((m) => (
-          <button key={m} type="button" aria-pressed={medida === m} onClick={() => setMedida(m)} className={`${botonChico} aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:text-noche`}>
+          <button key={m} type="button" aria-pressed={medida === m} onClick={() => setMedida(m)} className={`${botonChico}`}>
             {m === 'unidades' ? 'Unidades' : 'Dinero'}
           </button>
         ))}
@@ -123,7 +123,7 @@ export default function Analiticas() {
         </Caja>
         <Caja titulo="Por género">
           <Barras filas={filas(generos, (n) => (n === 'sin género' ? n : nombreGenero(n)))} formato={medida === 'ventas' ? dolares : String} vacio="Sin ventas en este periodo." />
-          <p className="mt-3 text-xs text-humo">Un juego con dos géneros cuenta en ambos.</p>
+          <p className="mt-3 text-xs text-niebla">Un juego con dos géneros cuenta en ambos.</p>
         </Caja>
       </div>
 

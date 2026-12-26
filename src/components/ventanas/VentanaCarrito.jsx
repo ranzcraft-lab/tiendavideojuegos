@@ -15,8 +15,8 @@ export default function VentanaCarrito() {
   if (lista.length === 0) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 text-center">
-        <Icono nombre="bolsa" className="size-14 text-coral" />
-        <p className="max-w-xs text-humo">Tu carrito está vacío. Elige un juego y aparecerá aquí.</p>
+        <Icono nombre="bolsa" className="size-14 text-azul" />
+        <p className="max-w-xs text-niebla">Tu carrito está vacío. Elige un juego y aparecerá aquí.</p>
         <Boton onClick={cerrar}>Seguir mirando</Boton>
       </div>
     )
@@ -36,26 +36,26 @@ export default function VentanaCarrito() {
                 <SmartImage nombre={`juegos/${juego.id}`} alt="" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-semibold group-hover:text-durazno">{juego.nombre}</span>
-                <span className="text-humo">{precio(precioFinal(juego))}</span>
+                <span className="block truncate font-semibold group-hover:text-cielo">{juego.nombre}</span>
+                <span className="text-niebla">{precio(precioFinal(juego))}</span>
               </span>
             </button>
             <button
               type="button"
               onClick={() => quitar(juego.id)}
               aria-label={`Quitar ${juego.nombre}`}
-              className="anima grid size-11 place-items-center rounded-xl text-humo hover:bg-coral hover:text-noche"
+              className="anima btn btn-icono grid size-11 place-items-center"
             >
               <Icono nombre="basura" className="size-5" />
             </button>
           </li>
         ))}
       </ul>
-      <p className="flex items-baseline justify-between border-t border-crema/10 pt-4">
-        <span className="text-humo">Total</span>
+      <p className="flex items-baseline justify-between border-t border-nieve/10 pt-4">
+        <span className="text-niebla">Total</span>
         <span className="font-titulo text-3xl font-extrabold">{precio(total)}</span>
       </p>
-      <Boton icono="flecha" onClick={() => abrir('compra')}>
+      <Boton variante="comprar" icono="flecha" onClick={() => abrir('compra')}>
         Continuar al pago
       </Boton>
     </div>

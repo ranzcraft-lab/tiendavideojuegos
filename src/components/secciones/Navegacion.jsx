@@ -5,7 +5,7 @@ import { useCarrito } from '../../context/carrito.js'
 import { useVentanas } from '../../context/ventanas.js'
 import { enlaces } from '../../data/navegacion.js'
 
-const botonIcono = 'anima group relative grid size-11 place-items-center rounded-xl bg-coral text-white transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#c9301f] focus-visible:-translate-y-0.5 focus-visible:bg-[#c9301f]'
+const botonIcono = 'anima group btn btn-azul relative grid size-11 place-items-center'
 
 export default function Navegacion() {
   const [bajado, setBajado] = useState(false)
@@ -22,7 +22,7 @@ export default function Navegacion() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,padding,border-color] duration-300 ${
-        bajado ? 'border-b border-crema/10 bg-noche/90 py-1 backdrop-blur-md' : 'border-b border-transparent py-3'
+        bajado ? 'border-b border-nieve/10 bg-noche/90 py-1 backdrop-blur-md' : 'border-b border-transparent py-3'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 sm:px-6 lg:px-10">
@@ -40,7 +40,7 @@ export default function Navegacion() {
                     e.preventDefault()
                     irA(enlace.id)
                   }}
-                  className="block rounded-xl bg-coral px-3 py-2 font-bold text-white transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#c9301f] focus-visible:-translate-y-0.5 focus-visible:bg-[#c9301f]"
+                  className="btn btn-azul block px-3 py-2"
                 >
                   {enlace.nombre}
                 </a>
@@ -56,7 +56,7 @@ export default function Navegacion() {
           <button type="button" className={botonIcono} aria-label={`Carrito, ${bolsa.length} ${bolsa.length === 1 ? 'juego' : 'juegos'}`} onClick={() => abrir('carrito')}>
             <Icono nombre="bolsa" />
             {bolsa.length > 0 && (
-              <span key={bolsa.length} className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-noche text-xs font-bold text-crema">
+              <span key={bolsa.length} className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded-full bg-noche text-xs font-bold text-nieve">
                 {bolsa.length}
               </span>
             )}

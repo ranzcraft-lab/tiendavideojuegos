@@ -21,7 +21,7 @@ export default function Comunidad() {
   }
 
   return (
-    <section id="comunidad" className="bg-ciruela/45 py-20 md:py-28">
+    <section id="comunidad" className="bg-pizarra/45 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <Titulo className="mb-10" sub="Eventos de ejemplo para jugar en compañía.">
           Quedamos para jugar
@@ -33,26 +33,26 @@ export default function Comunidad() {
               const fecha = partesFecha(evento.cuando)
               const apuntado = inscritos.includes(evento.id)
               return (
-                <li key={evento.id} data-aos="fade-up" data-aos-delay={i * 80} className="border-t border-crema/15 last:border-b">
+                <li key={evento.id} data-aos="fade-up" data-aos-delay={i * 80} className="border-t border-nieve/15 last:border-b">
                   <button
                     type="button"
                     onClick={() => abrir('evento', { id: evento.id })}
                     onPointerEnter={(e) => e.pointerType === 'mouse' && setEncima(evento.id)}
-                    className="anima group flex w-full items-center gap-4 py-6 text-left transition-[padding,background-color] duration-300 hover:bg-noche/50 hover:px-4 sm:gap-8"
+                    className="anima group flex w-full items-center gap-4 py-6 text-left transition-[padding,background-color] duration-300 hover:bg-noche/50 hover:px-4 hover:shadow-[inset_3px_0_0_var(--color-cielo)] sm:gap-8"
                   >
                     <span className="w-16 shrink-0 text-center sm:w-24">
-                      <span className="block font-titulo text-4xl font-extrabold text-coral sm:text-5xl">{fecha.dia}</span>
-                      <span className="text-humo">{fecha.mes}</span>
+                      <span className="block font-titulo text-4xl font-extrabold text-azul sm:text-5xl">{fecha.dia}</span>
+                      <span className="text-niebla">{fecha.mes}</span>
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-titulo text-xl font-extrabold sm:text-3xl">{evento.nombre}</span>
-                      <span className="text-humo">{evento.lugar}</span>
-                      {apuntado && <span className="ml-3 font-semibold text-hielo">Ya tienes tu plaza</span>}
+                      <span className="text-niebla">{evento.lugar}</span>
+                      {apuntado && <span className="ml-3 font-semibold text-lima">Ya tienes tu plaza</span>}
                     </span>
                     <span className="hidden size-16 shrink-0 overflow-hidden rounded-xl sm:block lg:hidden">
                       <SmartImage nombre={`comunidad/${evento.id}`} alt="" forma="paisaje" />
                     </span>
-                    <Icono nombre={apuntado ? 'check' : 'flecha'} className="size-7 text-durazno" />
+                    <Icono nombre={apuntado ? 'check' : 'flecha'} className="size-7 text-cielo" />
                   </button>
                 </li>
               )

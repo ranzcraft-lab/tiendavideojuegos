@@ -21,7 +21,7 @@ function Acordeon() {
       {preguntas.map((p) => {
         const activa = abierta === p.id
         return (
-          <li key={p.id} className="border-b border-crema/15">
+          <li key={p.id} className="border-b border-nieve/15">
             <h3 className="text-xl">
               <button
                 type="button"
@@ -29,10 +29,10 @@ function Acordeon() {
                 aria-expanded={activa}
                 aria-controls={`respuesta-${p.id}`}
                 onClick={() => setAbierta(activa ? null : p.id)}
-                className="anima flex min-h-16 w-full items-center justify-between gap-4 text-left hover:text-durazno"
+                className="anima flex min-h-16 w-full items-center justify-between gap-4 text-left hover:text-cielo"
               >
                 {p.pregunta}
-                <Icono nombre="mas" className={`size-6 text-coral transition-[rotate] duration-300 ${activa ? 'rotate-45' : ''}`} />
+                <Icono nombre="mas" className={`size-6 text-azul transition-[rotate] duration-300 ${activa ? 'rotate-45' : ''}`} />
               </button>
             </h3>
             <div
@@ -43,8 +43,8 @@ function Acordeon() {
               className={`grid transition-[grid-template-rows] duration-400 ${activa ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
             >
               <div className="overflow-hidden">
-                <p className="max-w-[60ch] text-humo">{p.respuesta}</p>
-                <button type="button" onClick={() => abrir('pregunta', { id: p.id })} className="mb-3 min-h-11 text-durazno underline underline-offset-4">
+                <p className="max-w-[60ch] text-niebla">{p.respuesta}</p>
+                <button type="button" onClick={() => abrir('pregunta', { id: p.id })} className="mb-3 min-h-11 text-cielo underline underline-offset-4">
                   Abrir respuesta
                 </button>
               </div>
@@ -68,17 +68,17 @@ export default function Cierre() {
           <Titulo className="mb-6">Preguntas frecuentes</Titulo>
           <Acordeon />
         </div>
-        <div data-aos="fade-left" className="self-start rounded-3xl border border-coral/40 px-6 pb-8 pt-16 sm:px-10">
-          <Icono nombre="correo" className="mx-auto mb-4 size-12 text-coral" />
+        <div data-aos="fade-left" className="self-start rounded-3xl border border-azul/40 px-6 pb-8 pt-16 sm:px-10">
+          <Icono nombre="correo" className="mx-auto mb-4 size-12 text-azul" />
           <h2 className="mb-3 text-center text-3xl">Que te avisemos de las ofertas</h2>
-          <p className="mb-6 text-center text-humo">Un correo cuando haya algo que valga la pena.</p>
+          <p className="mb-6 text-center text-niebla">Un correo cuando haya algo que valga la pena.</p>
           <FormularioCorreo boton="Suscribirme" alEnviar={(correo) => abrir('suscripcion', { correo })} />
         </div>
       </section>
 
       <footer
         ref={ref}
-        className="pie sobre-claro relative overflow-hidden pt-24 text-noche"
+        className="pie relative overflow-hidden pt-24"
       >
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-12 w-full" aria-hidden="true">
           <path d="M0 0h1440v22c-240 48-480 48-720 20S240 14 0 56Z" fill="var(--color-noche)" />
@@ -90,16 +90,16 @@ export default function Cierre() {
             <Portal />
           </div>
 
-          <div className="grid gap-8 rounded-2xl bg-noche px-6 py-8 text-crema sm:grid-cols-3">
+          <div className="grid gap-8 rounded-2xl bg-noche px-6 py-8 text-nieve sm:grid-cols-3">
             <div>
               <Logo />
-              <p className="mt-3 text-humo">Juegos digitales. Maqueta de demostración.</p>
+              <p className="mt-3 text-niebla">Juegos digitales. Maqueta de demostración.</p>
             </div>
             <nav aria-label="Secciones del pie">
               <ul className="grid grid-cols-2">
                 {enlaces.map((enlace) => (
                   <li key={enlace.id}>
-                    <button type="button" onClick={() => irA(enlace.id)} className="min-h-11 hover:text-durazno hover:underline">
+                    <button type="button" onClick={() => irA(enlace.id)} className="min-h-11 hover:text-cielo hover:underline">
                       {enlace.nombre}
                     </button>
                   </li>
@@ -109,7 +109,7 @@ export default function Cierre() {
             <ul className="sm:text-right">
               {Object.entries(textos).map(([clave, texto]) => (
                 <li key={clave}>
-                  <button type="button" onClick={() => abrir('texto', { clave })} className="min-h-11 hover:text-durazno hover:underline">
+                  <button type="button" onClick={() => abrir('texto', { clave })} className="min-h-11 hover:text-cielo hover:underline">
                     {texto.titulo}
                   </button>
                 </li>

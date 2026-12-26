@@ -7,7 +7,7 @@ import { useCuenta } from '../../context/cuenta.js'
 import { juegoPorId } from '../../data/juegos.js'
 import { api } from '../../api.js'
 
-const enlace = 'min-h-11 text-durazno underline underline-offset-4'
+const enlace = 'min-h-11 text-cielo underline underline-offset-4'
 
 function MiCuenta() {
   const { usuario, deseos, biblioteca, salir, recargar } = useCuenta()
@@ -19,7 +19,7 @@ function MiCuenta() {
     <div className="flex flex-col gap-4">
       <div>
         <p className="text-lg font-semibold">{usuario.nombre}</p>
-        <p className="text-humo">
+        <p className="text-niebla">
           {usuario.correo} · {usuario.rol === 'admin' ? 'Administrador' : 'Cliente'} · desde{' '}
           {new Date(usuario.creado).toLocaleDateString('es', { dateStyle: 'medium' })}
         </p>
@@ -42,9 +42,9 @@ function MiCuenta() {
       </Boton>
 
       <div>
-        <h3 className="mb-1 text-base text-durazno">Lista de deseos</h3>
+        <h3 className="mb-1 text-base text-cielo">Lista de deseos</h3>
         {lista.length === 0 ? (
-          <p className="text-humo">Marca el corazón en la ficha de un juego y aparecerá aquí.</p>
+          <p className="text-niebla">Marca el corazón en la ficha de un juego y aparecerá aquí.</p>
         ) : (
           <ul>
             {lista.map((juego) => (
@@ -72,12 +72,12 @@ function MiCuenta() {
               setAviso(error.message)
             }
           }}
-          className="mt-1 size-4 accent-coral"
+          className="mt-1 size-4 accent-azul"
         />
         <span>Recibir avisos de mi carrito y de rebajas en mi lista de deseos.</span>
       </label>
 
-      <div className="flex flex-wrap justify-between gap-2 border-t border-crema/10 pt-3">
+      <div className="flex flex-wrap justify-between gap-2 border-t border-nieve/10 pt-3">
         <button
           type="button"
           className={enlace}
@@ -97,7 +97,7 @@ function MiCuenta() {
         </button>
       </div>
       {aviso && (
-        <p role="status" className="rounded-xl border border-hielo/40 p-3 text-hielo">
+        <p role="status" className="rounded-xl border border-lima/40 p-3 text-lima">
           {aviso}
         </p>
       )}
@@ -122,7 +122,7 @@ export default function VentanaAcceso() {
   if (!conServidor) {
     return (
       <div className="flex flex-col gap-4 text-center">
-        <p className="text-humo">Las cuentas necesitan la base de datos, que ahora no está conectada.</p>
+        <p className="text-niebla">Las cuentas necesitan la base de datos, que ahora no está conectada.</p>
         <Boton onClick={cerrar}>Entendido</Boton>
       </div>
     )
@@ -156,7 +156,7 @@ export default function VentanaAcceso() {
 
   return (
     <form key={modo} className="flex flex-col gap-4" onSubmit={enviar}>
-      <p className="text-humo">{modos[modo].frase}</p>
+      <p className="text-niebla">{modos[modo].frase}</p>
       {modo === 'crear' && <Campo etiqueta="Nombre" name="nombre" required maxLength={80} autoComplete="name" />}
       <Campo etiqueta="Correo electrónico" name="correo" type="email" required autoComplete="email" />
       {modo !== 'olvide' && (
@@ -172,32 +172,32 @@ export default function VentanaAcceso() {
       {modo === 'crear' && (
         <>
           <label className="flex min-h-11 items-start gap-3 text-sm">
-            <input type="checkbox" required className="mt-1 size-4 accent-coral" />
+            <input type="checkbox" required className="mt-1 size-4 accent-azul" />
             <span>
               Acepto los{' '}
-              <button type="button" className="text-durazno underline" onClick={() => abrir('texto', { clave: 'terminos' })}>
+              <button type="button" className="text-cielo underline" onClick={() => abrir('texto', { clave: 'terminos' })}>
                 términos
               </button>{' '}
               y la{' '}
-              <button type="button" className="text-durazno underline" onClick={() => abrir('texto', { clave: 'privacidad' })}>
+              <button type="button" className="text-cielo underline" onClick={() => abrir('texto', { clave: 'privacidad' })}>
                 política de privacidad
               </button>
               .
             </span>
           </label>
           <label className="flex min-h-11 items-start gap-3 text-sm">
-            <input type="checkbox" name="aceptaAvisos" className="mt-1 size-4 accent-coral" />
+            <input type="checkbox" name="aceptaAvisos" className="mt-1 size-4 accent-azul" />
             <span>Quiero avisos de mi carrito y de rebajas en mi lista de deseos (opcional).</span>
           </label>
         </>
       )}
       {error && (
-        <p role="alert" className="rounded-xl border border-coral p-3">
+        <p role="alert" className="rounded-xl border border-azul p-3">
           {error}
         </p>
       )}
       {enviado && (
-        <p role="status" className="rounded-xl border border-hielo/40 p-3 text-hielo">
+        <p role="status" className="rounded-xl border border-lima/40 p-3 text-lima">
           Si hay una cuenta con ese correo, recibirá el enlace.
         </p>
       )}

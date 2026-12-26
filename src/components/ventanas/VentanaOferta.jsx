@@ -9,10 +9,10 @@ export default function VentanaOferta() {
   return (
     <div className="flex flex-col gap-4">
       <p>
-        {juego.nombre} baja de {precio(juego.precio)} a <strong className="text-durazno">{precio(precioFinal(juego))}</strong>. Ahorras{' '}
+        {juego.nombre} baja de {precio(juego.precio)} a <strong className="text-cielo">{precio(precioFinal(juego))}</strong>. Ahorras{' '}
         {precio(juego.precio - precioFinal(juego))}.
       </p>
-      <ul className="list-disc pl-5 text-humo">
+      <ul className="list-disc pl-5 text-niebla">
         <li>Válida hasta el {finOferta().toLocaleDateString('es', { day: 'numeric', month: 'long' })} a las 23:59, según la hora de tu equipo.</li>
         <li>Una copia por biblioteca.</li>
         <li>Oferta de ejemplo: en esta maqueta no se cobra nada.</li>

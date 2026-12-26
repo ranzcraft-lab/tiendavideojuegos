@@ -33,19 +33,19 @@ function Panel({ entrada, activa, hayAnterior, cerrar }) {
     <div
       ref={ref}
       hidden={!activa}
-      className="relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-[28px] border border-crema/10 bg-ciruela shadow-2xl shadow-black/60 outline-none"
+      className="relative max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-[28px] border border-nieve/10 bg-pizarra shadow-2xl shadow-black/60 outline-none"
       style={{ maxWidth: ancho }}
       tabIndex={-1}
     >
-      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-crema/10 bg-ciruela/95 px-4 py-3 backdrop-blur sm:px-6">
+      <header className="sticky top-0 z-10 flex items-center gap-3 border-b border-nieve/10 bg-pizarra/95 px-4 py-3 backdrop-blur sm:px-6">
         {hayAnterior && (
-          <button type="button" onClick={cerrar} className="anima flex min-h-11 items-center gap-1 rounded-lg px-2 text-durazno hover:text-crema">
+          <button type="button" onClick={cerrar} className="anima flex min-h-11 items-center gap-1 rounded-lg px-2 text-cielo hover:text-nieve">
             <Icono nombre="volver" className="size-5" />
             Volver
           </button>
         )}
         <h2 className="min-w-0 flex-1 truncate text-lg">{typeof titulo === 'function' ? titulo(entrada.datos) : titulo}</h2>
-        <button type="button" onClick={cerrar} aria-label="Cerrar" className="anima grid size-11 place-items-center rounded-xl bg-crema/8 hover:bg-coral hover:text-noche">
+        <button type="button" onClick={cerrar} aria-label="Cerrar" className="anima btn btn-icono grid size-11 place-items-center">
           <Icono nombre="cerrar" className="size-5" />
         </button>
       </header>

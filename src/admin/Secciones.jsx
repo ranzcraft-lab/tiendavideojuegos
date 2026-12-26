@@ -19,7 +19,7 @@ export function Promos() {
   const { aviso, hacer } = useAccion(promos.recargar)
 
   if (promos.error) return <Aviso aviso={{ texto: promos.error }} />
-  if (!promos.datos || !tienda.datos) return <p className="text-humo">Cargando…</p>
+  if (!promos.datos || !tienda.datos) return <p className="text-niebla">Cargando…</p>
   const nombre = (id) => tienda.datos.juegos.find((j) => j.id === id)?.nombre ?? id
 
   return (
@@ -93,7 +93,7 @@ export function Claves() {
   const { aviso, hacer } = useAccion(recargar)
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
 
   return (
     <div className="flex flex-col gap-4">
@@ -135,7 +135,7 @@ export function Usuarios({ yo }) {
   const [busqueda, setBusqueda] = useState('')
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
   const texto = busqueda.trim().toLowerCase()
   const lista = datos.usuarios.filter((u) => `${u.nombre} ${u.correo}`.toLowerCase().includes(texto))
 
@@ -149,7 +149,7 @@ export function Usuarios({ yo }) {
             <tr key={u.id}>
               <td>
                 {u.nombre}
-                {u.bloqueado && <span className="block text-coral">⚠ Bloqueado</span>}
+                {u.bloqueado && <span className="block text-cielo">⚠ Bloqueado</span>}
               </td>
               <td>{u.correo}</td>
               <td>{new Date(u.creado).toLocaleDateString('es')}</td>
@@ -182,7 +182,7 @@ export function Usuarios({ yo }) {
             </tr>
           ))}
         </Tabla>
-        {lista.length > 100 && <p className="mt-2 text-sm text-humo">Se muestran 100. Usa el buscador.</p>}
+        {lista.length > 100 && <p className="mt-2 text-sm text-niebla">Se muestran 100. Usa el buscador.</p>}
       </Caja>
     </div>
   )
@@ -193,7 +193,7 @@ export function Correos() {
   const [abierto, setAbierto] = useState(null)
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
   const estados = { enviado: 'Enviado', guardado: 'Guardado, sin envío', error: '⚠ Falló el envío' }
 
   return (
@@ -235,7 +235,7 @@ export function Historial() {
   const { datos, error } = useDatos('/admin/historial')
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
 
   return (
     <Caja titulo="Cambios hechos por administradores">

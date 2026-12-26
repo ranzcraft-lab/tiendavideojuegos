@@ -13,12 +13,12 @@ export default function VentanaEvento({ id }) {
       <div className="aspect-[16/9] overflow-hidden rounded-2xl">
         <SmartImage nombre={`comunidad/${evento.id}`} alt="" forma="paisaje" />
       </div>
-      <p className="text-durazno first-letter:uppercase">
+      <p className="text-cielo first-letter:uppercase">
         {partesFecha(evento.cuando).completo} · {evento.lugar}
       </p>
       <p>{evento.descripcion}</p>
       {inscritos.includes(evento.id) ? (
-        <p role="status" className="rounded-xl border border-hielo/50 p-3 text-hielo">
+        <p role="status" className="rounded-xl border border-lima/50 p-3 text-lima">
           {hayServidor ? 'Plaza apuntada. El evento es de ejemplo.' : 'Ya tienes tu plaza. Es una demostración: no se ha enviado nada.'}
         </p>
       ) : (

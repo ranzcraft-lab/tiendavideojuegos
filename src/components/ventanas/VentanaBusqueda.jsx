@@ -45,8 +45,8 @@ export default function VentanaBusqueda() {
 
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex items-center gap-3 rounded-xl border border-crema/15 bg-noche px-3 focus-within:border-hielo">
-        <Icono nombre="lupa" className="size-5 text-humo" />
+      <label className="flex items-center gap-3 rounded-xl border border-nieve/15 bg-noche px-3 focus-within:border-lima">
+        <Icono nombre="lupa" className="size-5 text-niebla" />
         <span className="sr-only">Buscar juegos por nombre o género</span>
         <input
           ref={campo}
@@ -54,7 +54,7 @@ export default function VentanaBusqueda() {
           value={consulta}
           onChange={(e) => setConsulta(e.target.value)}
           placeholder="Busca por nombre o género"
-          className="min-h-12 w-full bg-transparent outline-none placeholder:text-humo"
+          className="min-h-12 w-full bg-transparent outline-none placeholder:text-niebla"
         />
       </label>
       <div className="grid gap-2 sm:grid-cols-3">
@@ -81,10 +81,10 @@ export default function VentanaBusqueda() {
           ))}
         </select>
       </div>
-      <p className="text-sm text-humo" role="status">
+      <p className="text-sm text-niebla" role="status">
         {resultados.length} {resultados.length === 1 ? 'resultado' : 'resultados'}
       </p>
-      {resultados.length === 0 && <p className="py-6 text-center text-humo">No hay juegos así. Prueba quitando un filtro.</p>}
+      {resultados.length === 0 && <p className="py-6 text-center text-niebla">No hay juegos así. Prueba quitando un filtro.</p>}
       <ul className="flex flex-col gap-1">
         {resultados.map((juego) => (
           <li key={juego.id}>

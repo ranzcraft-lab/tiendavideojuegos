@@ -14,7 +14,7 @@ export default function ClaveNueva({ token }) {
       <Logo />
       <h1 className="text-2xl">Elige tu contraseña nueva</h1>
       {hecho ? (
-        <p role="status" className="text-hielo">
+        <p role="status" className="text-lima">
           Cambiada. Ya puedes entrar con ella.
         </p>
       ) : (
@@ -35,7 +35,7 @@ export default function ClaveNueva({ token }) {
           <Campo etiqueta="Contraseña nueva" name="clave" type="password" minLength={8} required autoComplete="new-password" />
           <Campo etiqueta="Repítela" name="repite" type="password" minLength={8} required autoComplete="new-password" />
           {error && (
-            <p role="alert" className="rounded-xl border border-coral p-3">
+            <p role="alert" className="rounded-xl border border-azul p-3">
               {error}
             </p>
           )}

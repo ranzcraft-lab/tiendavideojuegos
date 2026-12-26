@@ -32,13 +32,13 @@ function Formulario({ juego, alGuardar, alCancelar }) {
           <legend className="mb-1">Géneros</legend>
           {generos.map((g) => (
             <label key={g.id} className="flex min-h-10 items-center gap-2">
-              <input type="checkbox" className="size-4 accent-coral" checked={datos.generos.includes(g.id)} onChange={() => marcar(g.id)} />
+              <input type="checkbox" className="size-4 accent-azul" checked={datos.generos.includes(g.id)} onChange={() => marcar(g.id)} />
               {g.nombre}
             </label>
           ))}
         </fieldset>
         <label className="flex min-h-10 items-center gap-2 sm:col-span-2">
-          <input type="checkbox" className="size-4 accent-coral" checked={datos.visible} onChange={(e) => setDatos({ ...datos, visible: e.target.checked })} />
+          <input type="checkbox" className="size-4 accent-azul" checked={datos.visible} onChange={(e) => setDatos({ ...datos, visible: e.target.checked })} />
           Visible en la tienda
         </label>
         <div className="flex flex-wrap gap-2 sm:col-span-2">
@@ -60,7 +60,7 @@ export default function Juegos() {
   const [editando, setEditando] = useState(null)
 
   if (error) return <Aviso aviso={{ texto: error }} />
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
   const juegos = datos.juegos
 
   const mover = (i, paso) => {

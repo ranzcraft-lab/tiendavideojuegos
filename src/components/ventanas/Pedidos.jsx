@@ -6,7 +6,7 @@ import { precio } from '../../config/marca.js'
 import { api } from '../../api.js'
 
 const estados = { pendiente: 'Reembolso en revisión', aprobado: 'Reembolsado', rechazado: 'Reembolso no aprobado' }
-const boton = 'min-h-11 text-sm text-durazno underline underline-offset-4'
+const boton = 'min-h-11 text-sm text-cielo underline underline-offset-4'
 
 function Linea({ linea, reembolsable }) {
   const { recargar } = useCuenta()
@@ -17,11 +17,11 @@ function Linea({ linea, reembolsable }) {
     <li className="py-1">
       <div className="flex flex-wrap items-center justify-between gap-x-3">
         <span>
-          {linea.nombre} <span className="text-humo">{precio(linea.precio)}</span>
-          {linea.regaloPara && <span className="block text-sm text-humo">Regalo para {linea.regaloPara}</span>}
+          {linea.nombre} <span className="text-niebla">{precio(linea.precio)}</span>
+          {linea.regaloPara && <span className="block text-sm text-niebla">Regalo para {linea.regaloPara}</span>}
         </span>
         {linea.reembolso ? (
-          <span className="text-sm text-hielo">{estados[linea.reembolso]}</span>
+          <span className="text-sm text-lima">{estados[linea.reembolso]}</span>
         ) : (
           reembolsable && (
             <button type="button" className={boton} aria-expanded={abierto} onClick={() => setAbierto((a) => !a)}>
@@ -45,7 +45,7 @@ function Linea({ linea, reembolsable }) {
           }}
         >
           <input name="motivo" required maxLength={300} aria-label={`Motivo del reembolso de ${linea.nombre}`} placeholder="¿Por qué lo devuelves?" className={`${claseCampo} flex-1`} />
-          <button type="submit" className="min-h-12 rounded-xl bg-coral px-4 font-semibold text-noche">
+          <button type="submit" className="btn btn-azul min-h-12 px-4">
             Enviar
           </button>
           {error && (
@@ -63,13 +63,13 @@ export default function Pedidos() {
   const { pedidos } = useCuenta()
 
   return (
-    <details className="rounded-xl border border-crema/10 p-3">
-      <summary className="min-h-8 cursor-pointer font-semibold text-durazno">Mis compras ({pedidos.length})</summary>
-      {pedidos.length === 0 && <p className="mt-2 text-humo">Todavía no has comprado nada.</p>}
+    <details className="rounded-xl border border-nieve/10 p-3">
+      <summary className="min-h-8 cursor-pointer font-semibold text-cielo">Mis compras ({pedidos.length})</summary>
+      {pedidos.length === 0 && <p className="mt-2 text-niebla">Todavía no has comprado nada.</p>}
       <ul className="mt-2 flex max-h-64 flex-col gap-3 overflow-y-auto">
         {pedidos.map((p) => (
           <li key={p.id}>
-            <p className="text-sm text-humo">
+            <p className="text-sm text-niebla">
               Pedido n.º {p.id} · {new Date(p.creado).toLocaleDateString('es', { dateStyle: 'medium' })} · {precio(p.total)}
             </p>
             <ul>
@@ -80,7 +80,7 @@ export default function Pedidos() {
           </li>
         ))}
       </ul>
-      {pedidos.length > 0 && <p className="mt-2 text-sm text-humo">Puedes pedir el reembolso durante 14 días. Lo revisamos caso por caso.</p>}
+      {pedidos.length > 0 && <p className="mt-2 text-sm text-niebla">Puedes pedir el reembolso durante 14 días. Lo revisamos caso por caso.</p>}
     </details>
   )
 }

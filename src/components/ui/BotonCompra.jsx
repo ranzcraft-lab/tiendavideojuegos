@@ -4,21 +4,21 @@ import { useVentanas } from '../../context/ventanas.js'
 import { juegoPorId } from '../../data/juegos.js'
 
 // Añade a la bolsa y abre el carrito; si ya está, lo dice.
-export default function BotonCompra({ id, variante = 'principal', texto = 'Añadir al carrito', className = '' }) {
+export default function BotonCompra({ id, variante = 'comprar', texto = 'Añadir al carrito', className = '' }) {
   const { bolsa, biblioteca, anadir } = useCarrito()
   const { abrir } = useVentanas()
 
   if (biblioteca.includes(id)) {
     return (
       <span
-        className={`inline-flex min-h-12 items-center gap-2 px-2 font-semibold ${variante === 'oscuro' ? 'text-noche' : 'text-hielo'} ${className}`}
+        className={`inline-flex min-h-12 items-center gap-2 px-2 font-semibold ${variante === 'oscuro' ? 'text-noche' : 'text-lima'} ${className}`}
       >
         En tu biblioteca
       </span>
     )
   }
 
-  if (juegoPorId(id)?.visible === false) return <span className={`inline-flex min-h-12 items-center px-2 text-humo ${className}`}>No disponible</span>
+  if (juegoPorId(id)?.visible === false) return <span className={`inline-flex min-h-12 items-center px-2 text-niebla ${className}`}>No disponible</span>
 
   const enBolsa = bolsa.includes(id)
 

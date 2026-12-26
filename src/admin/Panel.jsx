@@ -28,13 +28,13 @@ export default function Panel() {
   // Recarga completa para que la tienda lea los cambios.
   const volver = () => window.location.assign(window.location.pathname)
 
-  if (!listo) return <p className="p-10 text-center text-humo">Cargando…</p>
+  if (!listo) return <p className="p-10 text-center text-niebla">Cargando…</p>
 
   if (usuario?.rol !== 'admin') {
     return (
       <main className="mx-auto flex max-w-sm flex-col gap-4 px-5 py-16">
         <h1 className="text-2xl">Panel de administración</h1>
-        {usuario ? <p className="text-humo">Tu cuenta es de cliente: no tiene acceso a esta zona.</p> : <VentanaAcceso />}
+        {usuario ? <p className="text-niebla">Tu cuenta es de cliente: no tiene acceso a esta zona.</p> : <VentanaAcceso />}
         <button type="button" className={botonChico} onClick={volver}>
           Volver a la tienda
         </button>
@@ -47,7 +47,7 @@ export default function Panel() {
       <header className="mb-5 flex flex-wrap items-center gap-3">
         <Logo />
         <h1 className="text-xl">Panel</h1>
-        <span className="ml-auto text-sm text-humo">{usuario.correo}</span>
+        <span className="ml-auto text-sm text-niebla">{usuario.correo}</span>
         <button type="button" className={botonChico} onClick={volver}>
           Ver la tienda
         </button>
@@ -62,7 +62,7 @@ export default function Panel() {
             type="button"
             aria-current={actual === a.id ? 'page' : undefined}
             onClick={() => setActual(a.id)}
-            className="min-h-11 rounded-xl px-4 font-semibold transition-colors hover:bg-crema/10 aria-[current=page]:bg-coral aria-[current=page]:text-noche"
+            className="btn btn-chip min-h-11 px-4"
           >
             {a.nombre}
           </button>

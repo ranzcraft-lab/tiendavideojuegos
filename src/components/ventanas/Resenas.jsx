@@ -6,7 +6,7 @@ import { useCuenta } from '../../context/cuenta.js'
 import { api } from '../../api.js'
 import { juegoPorId } from '../../data/juegos.js'
 
-const voto = 'min-h-11 rounded-xl border border-crema/25 px-4 font-semibold transition-colors hover:border-coral aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:text-noche'
+const voto = 'btn btn-chip min-h-11 px-4'
 
 function Formulario({ id, mia, alGuardar }) {
   const [recomienda, setRecomienda] = useState(mia?.recomienda ?? null)
@@ -28,7 +28,7 @@ function Formulario({ id, mia, alGuardar }) {
 
   return (
     <form
-      className="flex flex-col gap-3 rounded-xl border border-crema/10 bg-noche/40 p-3"
+      className="flex flex-col gap-3 rounded-xl border border-nieve/10 bg-noche/40 p-3"
       onSubmit={(e) => {
         e.preventDefault()
         if (recomienda === null) return setAviso('Elige si lo recomiendas.')
@@ -45,18 +45,18 @@ function Formulario({ id, mia, alGuardar }) {
         </button>
       </div>
       <Campo etiqueta="Tu reseña (se publica con tu nombre de pila)" como="textarea" name="texto" rows={3} required maxLength={1000} defaultValue={mia?.texto} />
-      {mia?.oculta && <p className="text-sm text-durazno">La tienda ha ocultado tu reseña.</p>}
+      {mia?.oculta && <p className="text-sm text-cielo">La tienda ha ocultado tu reseña.</p>}
       <div className="flex flex-wrap items-center gap-3">
         <Boton type="submit" disabled={ocupado}>
           {mia ? 'Guardar cambios' : 'Publicar'}
         </Boton>
         {mia && (
-          <button type="button" className="min-h-11 text-durazno underline" onClick={() => hacer(() => api(`/resenas/${id}`, {}, 'DELETE'), 'Reseña borrada.')}>
+          <button type="button" className="min-h-11 text-cielo underline" onClick={() => hacer(() => api(`/resenas/${id}`, {}, 'DELETE'), 'Reseña borrada.')}>
             Borrar mi reseña
           </button>
         )}
       </div>
-      <p role="status" className="text-sm text-hielo empty:hidden">
+      <p role="status" className="text-sm text-lima empty:hidden">
         {aviso}
       </p>
     </form>
@@ -71,19 +71,19 @@ function DeSteam({ id }) {
     api(`/resenas-steam/${id}`).then(setDatos, (e) => setError(e.message))
   }, [id])
 
-  if (error) return <p className="text-humo">{error}</p>
-  if (!datos) return <p className="text-humo">Trayendo las reseñas de Steam…</p>
-  if (!datos.resenas.length) return <p className="text-humo">No hay reseñas de Steam en español para este juego.</p>
+  if (error) return <p className="text-niebla">{error}</p>
+  if (!datos) return <p className="text-niebla">Trayendo las reseñas de Steam…</p>
+  if (!datos.resenas.length) return <p className="text-niebla">No hay reseñas de Steam en español para este juego.</p>
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm text-humo">Las más votadas como útiles, en español. Las escribieron jugadores de Steam, no clientes de Umbral.</p>
+      <p className="text-sm text-niebla">Las más votadas como útiles, en español. Las escribieron jugadores de Steam, no clientes de Umbral.</p>
       <ul className="flex max-h-80 flex-col gap-2 overflow-y-auto">
         {datos.resenas.map((r) => (
-          <li key={r.id} className="rounded-xl border border-crema/10 p-3">
+          <li key={r.id} className="rounded-xl border border-nieve/10 p-3">
             <p className="text-sm">
-              <strong className={r.recomienda ? 'text-hielo' : 'text-durazno'}>{r.recomienda ? 'Recomendado' : 'No recomendado'}</strong>
-              <span className="text-humo">
+              <strong className={r.recomienda ? 'text-lima' : 'text-cielo'}>{r.recomienda ? 'Recomendado' : 'No recomendado'}</strong>
+              <span className="text-niebla">
                 {' '}
                 · {r.utiles.toLocaleString('es')} {r.utiles === 1 ? 'persona la encontró útil' : 'personas la encontraron útil'} · {r.horas.toLocaleString('es')} h jugadas ·{' '}
                 {new Date(r.creado).toLocaleDateString('es', { dateStyle: 'medium' })}
@@ -91,13 +91,13 @@ function DeSteam({ id }) {
               </span>
             </p>
             <p className="mt-1 whitespace-pre-line break-words">{r.texto}</p>
-            <a href={r.enlace} target="_blank" rel="noreferrer" className="inline-block py-2 text-sm text-durazno underline underline-offset-4">
+            <a href={r.enlace} target="_blank" rel="noreferrer" className="inline-block py-2 text-sm text-cielo underline underline-offset-4">
               {r.recortada ? 'Leer entera en Steam' : 'Ver en Steam'}
             </a>
           </li>
         ))}
       </ul>
-      <a href={datos.todas} target="_blank" rel="noreferrer" className="self-start py-2 text-durazno underline underline-offset-4">
+      <a href={datos.todas} target="_blank" rel="noreferrer" className="self-start py-2 text-cielo underline underline-offset-4">
         Todas las reseñas en Steam (se abre en otra pestaña)
       </a>
     </div>
@@ -117,8 +117,8 @@ export default function Resenas({ id, soloSteam = false }) {
   }, [cargar, soloSteam, usuario?.id])
 
   if (soloSteam) return <DeSteam id={id} />
-  if (error) return <p className="text-humo">{error}</p>
-  if (!datos) return <p className="text-humo">Cargando…</p>
+  if (error) return <p className="text-niebla">{error}</p>
+  if (!datos) return <p className="text-niebla">Cargando…</p>
 
   // Quien puede opinar entra por las de Umbral; los demás, por las de Steam.
   const origen = !enSteam ? 'umbral' : (elegido ?? (datos.puedeOpinar ? 'umbral' : 'steam'))
@@ -154,14 +154,14 @@ export default function Resenas({ id, soloSteam = false }) {
       {datos.puedeOpinar ? (
         <Formulario key={datos.mia ? 'mia' : 'nueva'} id={id} mia={datos.mia} alGuardar={cargar} />
       ) : (
-        <p className="text-sm text-humo">Solo pueden opinar quienes compraron el juego aquí.</p>
+        <p className="text-sm text-niebla">Solo pueden opinar quienes compraron el juego aquí.</p>
       )}
       <ul className="flex max-h-72 flex-col gap-2 overflow-y-auto">
         {datos.resenas.map((r) => (
-          <li key={r.id} className="rounded-xl border border-crema/10 p-3">
+          <li key={r.id} className="rounded-xl border border-nieve/10 p-3">
             <p className="text-sm">
-              <strong className={r.recomienda ? 'text-hielo' : 'text-durazno'}>{r.recomienda ? 'Recomendado' : 'No recomendado'}</strong>
-              <span className="text-humo">
+              <strong className={r.recomienda ? 'text-lima' : 'text-cielo'}>{r.recomienda ? 'Recomendado' : 'No recomendado'}</strong>
+              <span className="text-niebla">
                 {' '}
                 · {r.autor} · {new Date(r.creado).toLocaleDateString('es', { dateStyle: 'medium' })} · compra verificada
               </span>

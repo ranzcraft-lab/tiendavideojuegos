@@ -26,20 +26,20 @@ export default function VentanaCompra() {
     const claves = Object.entries(hecho.claves ?? {})
     return (
       <div className="flex flex-col items-center gap-4 py-6 text-center" role="status">
-        <Icono nombre="check" className="size-16 text-hielo" />
+        <Icono nombre="check" className="size-16 text-lima" />
         <p className="max-w-sm">Listo. Tus juegos ya están en tu biblioteca.</p>
         {claves.map(([id, clave]) => (
           <p key={id} className="rounded-xl bg-noche px-4 py-2">
-            {juegoPorId(id).nombre}: <code className="text-durazno">{clave}</code>
+            {juegoPorId(id).nombre}: <code className="text-cielo">{clave}</code>
           </p>
         ))}
         {hecho.pedido && (
-          <p className="text-humo">
+          <p className="text-niebla">
             Pedido n.º {hecho.pedido}.{' '}
             {hecho.correo === 'enviado' ? 'Te enviamos el detalle por correo.' : 'El correo de compra quedó guardado; todavía no hay envío real.'}
           </p>
         )}
-        <p className="text-humo">El pago es simulado: no se ha cobrado nada.</p>
+        <p className="text-niebla">El pago es simulado: no se ha cobrado nada.</p>
         <Boton onClick={() => irA('biblioteca')}>Ir a mi biblioteca</Boton>
       </div>
     )
@@ -48,7 +48,7 @@ export default function VentanaCompra() {
   if (lista.length === 0) {
     return (
       <div className="flex flex-col items-center gap-4 py-6 text-center">
-        <p className="text-humo">No hay nada por pagar.</p>
+        <p className="text-niebla">No hay nada por pagar.</p>
         <Boton onClick={cerrar}>Volver</Boton>
       </div>
     )
@@ -79,12 +79,12 @@ export default function VentanaCompra() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="rounded-xl border border-hielo/40 p-3 text-hielo">El pago es simulado. No se pide tarjeta y no se cobra nada.</p>
+      <p className="rounded-xl border border-lima/40 p-3 text-lima">El pago es simulado. No se pide tarjeta y no se cobra nada.</p>
       <ul>
         {lista.map((juego) => (
-          <li key={juego.id} className="flex justify-between border-b border-crema/10 py-2">
+          <li key={juego.id} className="flex justify-between border-b border-nieve/10 py-2">
             <span>{juego.nombre}</span>
-            <span className="text-humo">{precio(precioFinal(juego))}</span>
+            <span className="text-niebla">{precio(precioFinal(juego))}</span>
           </li>
         ))}
       </ul>
@@ -107,7 +107,7 @@ export default function VentanaCompra() {
         </form>
       )}
       {cupon && (
-        <p className="flex justify-between text-hielo">
+        <p className="flex justify-between text-lima">
           <span>Cupón {cupon.codigo}</span>
           <span>-{precio(rebaja)}</span>
         </p>
@@ -118,15 +118,16 @@ export default function VentanaCompra() {
         <span>{precio(subtotal - rebaja)}</span>
       </p>
       {error && (
-        <p role="alert" className="rounded-xl border border-coral p-3">
+        <p role="alert" className="rounded-xl border border-azul p-3">
           {error}
         </p>
       )}
-      <label className="flex min-h-11 items-start gap-3 text-sm text-humo">
-        <input type="checkbox" id="entrega" className="mt-1 size-4 accent-coral" />
+      <label className="flex min-h-11 items-start gap-3 text-sm text-niebla">
+        <input type="checkbox" id="entrega" className="mt-1 size-4 accent-azul" />
         <span>Quiero la entrega inmediata y sé que así pierdo el derecho de desistimiento.</span>
       </label>
       <Boton
+        variante="comprar"
         icono="check"
         disabled={ocupado}
         onClick={() => {

@@ -13,10 +13,10 @@ export default function VentanaMenu() {
           key={enlace.id}
           type="button"
           onClick={() => irA(enlace.id)}
-          className="anima flex min-h-14 items-center justify-between rounded-xl px-3 font-titulo text-2xl font-extrabold hover:bg-ciruela-alta hover:text-durazno"
+          className="anima flex min-h-14 items-center justify-between rounded-xl px-3 font-titulo text-2xl font-extrabold transition-[background-color,box-shadow,padding] hover:bg-pizarra-alta hover:pl-5 hover:text-cielo hover:shadow-[inset_3px_0_0_var(--color-cielo)]"
         >
           {enlace.nombre}
-          <Icono nombre="flecha" className="size-5 text-coral" />
+          <Icono nombre="flecha" className="size-5 text-azul" />
         </button>
       ))}
       <Boton className="mt-3" variante="secundario" icono="biblioteca" onClick={() => irA('biblioteca')}>

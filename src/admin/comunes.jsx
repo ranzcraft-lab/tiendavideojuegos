@@ -46,13 +46,13 @@ export function useAccion(recargar) {
 
 export const Aviso = ({ aviso }) =>
   aviso && (
-    <p role={aviso.bien ? 'status' : 'alert'} className={`rounded-xl border p-3 ${aviso.bien ? 'border-hielo/50 text-hielo' : 'border-coral'}`}>
+    <p role={aviso.bien ? 'status' : 'alert'} className={`rounded-xl border p-3 ${aviso.bien ? 'border-lima/50 text-lima' : 'border-azul'}`}>
       {aviso.texto}
     </p>
   )
 
 export const Caja = ({ titulo, extra, children, className = '' }) => (
-  <section className={`min-w-0 rounded-2xl border border-crema/10 bg-ciruela p-4 sm:p-5 ${className}`} style={{ backgroundImage: 'none' }}>
+  <section className={`min-w-0 rounded-2xl border border-nieve/10 bg-pizarra p-4 sm:p-5 ${className}`} style={{ backgroundImage: 'none' }}>
     {(titulo || extra) && (
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-base">{titulo}</h2>
@@ -67,22 +67,22 @@ export const Tabla = ({ columnas, children, vacio }) => (
   <div className="overflow-x-auto">
     <table className="w-full min-w-[34rem] text-left text-sm">
       <thead>
-        <tr className="text-humo">
+        <tr className="text-niebla">
           {columnas.map((c) => (
-            <th key={c} scope="col" className="border-b border-crema/15 px-2 py-2 font-medium">
+            <th key={c} scope="col" className="border-b border-nieve/15 px-2 py-2 font-medium">
               {c}
             </th>
           ))}
         </tr>
       </thead>
-      <tbody className="[&_td]:border-b [&_td]:border-crema/8 [&_td]:px-2 [&_td]:py-2">{children}</tbody>
+      <tbody className="[&_td]:border-b [&_td]:border-nieve/8 [&_td]:px-2 [&_td]:py-2">{children}</tbody>
     </table>
-    {vacio && <p className="py-6 text-center text-humo">{vacio}</p>}
+    {vacio && <p className="py-6 text-center text-niebla">{vacio}</p>}
   </div>
 )
 
 export const botonChico =
-  'min-h-10 rounded-lg border border-crema/25 px-3 text-sm transition-colors hover:border-coral hover:bg-coral hover:text-noche disabled:pointer-events-none disabled:opacity-40'
+  'btn btn-chip min-h-10 px-3 text-sm'
 
 export const cuando = (valor) => new Date(valor).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' })
 export const dolares = (n) => `$${n.toLocaleString('es', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`

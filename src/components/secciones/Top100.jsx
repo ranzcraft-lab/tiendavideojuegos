@@ -50,22 +50,22 @@ export default function Top100() {
         </Titulo>
 
         <div className="mb-6 flex flex-wrap items-end gap-3">
-          <label className="flex min-w-0 flex-1 basis-60 flex-col gap-1 text-sm text-humo">
+          <label className="flex min-w-0 flex-1 basis-60 flex-col gap-1 text-sm text-niebla">
             Buscar un juego
             <input
               type="search"
               value={consulta}
               onChange={(e) => cambiar(setConsulta)(e.target.value)}
               placeholder="Escribe un nombre"
-              className="min-h-11 w-full rounded-xl border border-crema/25 bg-noche px-4 text-base text-crema"
+              className="min-h-11 w-full rounded-xl border border-nieve/25 bg-noche px-4 text-base text-nieve"
             />
           </label>
-          <label className="flex flex-col gap-1 text-sm text-humo">
+          <label className="flex flex-col gap-1 text-sm text-niebla">
             Ordenar por
             <select
               value={orden}
               onChange={(e) => cambiar(setOrden)(e.target.value)}
-              className="min-h-11 rounded-xl border border-crema/25 bg-noche px-3 text-base text-crema"
+              className="min-h-11 rounded-xl border border-nieve/25 bg-noche px-3 text-base text-nieve"
             >
               {Object.entries(ordenes).map(([id, o]) => (
                 <option key={id} value={id}>
@@ -81,7 +81,7 @@ export default function Top100() {
                 type="button"
                 aria-pressed={filtro === f.id}
                 onClick={() => cambiar(setFiltro)(f.id)}
-                className="min-h-11 rounded-xl border border-crema/20 px-4 transition-colors hover:border-crema aria-pressed:border-coral aria-pressed:bg-coral aria-pressed:font-semibold aria-pressed:text-noche"
+                className="btn btn-chip min-h-11 px-4"
               >
                 {f.nombre}
               </button>
@@ -89,7 +89,7 @@ export default function Top100() {
           </div>
         </div>
 
-        <p role="status" className="mb-4 text-humo">
+        <p role="status" className="mb-4 text-niebla">
           {lista.length === 0 ? 'No hay juegos con esa búsqueda.' : `${lista.length} ${lista.length === 1 ? 'juego' : 'juegos'}`}
         </p>
 
@@ -101,14 +101,14 @@ export default function Top100() {
                 onClick={() => abrir('juego', { id: t.id })}
                 className="group block w-full text-left transition-transform duration-300 hover:-translate-y-1"
               >
-                <span className="relative block aspect-[2/3] overflow-hidden rounded-xl border-2 border-transparent bg-ciruela transition-colors group-hover:border-coral">
+                <span className="tarjeta-luz relative block aspect-[2/3] overflow-hidden rounded-lg bg-pizarra transition-shadow duration-300 group-hover:shadow-[0_10px_30px_rgb(20_142_255/0.35)] [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-110">
                   <SmartImage nombre={`juegos/${t.id}`} alt="" />
-                  <span className="absolute left-2 top-2 rounded-lg bg-noche/85 px-2 font-titulo text-sm font-extrabold text-durazno">
+                  <span className="absolute left-2 top-2 rounded-lg bg-noche/85 px-2 font-titulo text-sm font-extrabold text-cielo">
                     {t.puesto}
                   </span>
                 </span>
                 <span className="mt-2 block truncate font-semibold">{t.nombre}</span>
-                <span className="block text-durazno">{etiquetaPrecio(juegoPorId(t.id))}</span>
+                <span className="block text-cielo">{etiquetaPrecio(juegoPorId(t.id))}</span>
               </button>
             </li>
           ))}

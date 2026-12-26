@@ -27,7 +27,7 @@ export default function FormularioCorreo({ boton, alEnviar, variante, enFila = f
           type="email"
           required
           autoComplete="email"
-          className="min-h-12 w-full rounded-xl border border-crema/20 bg-noche px-3 text-crema focus:border-hielo"
+          className="min-h-12 w-full rounded-xl border border-nieve/20 bg-noche px-3 text-nieve focus:border-lima"
         />
       </label>
       <Boton type="submit" icono="flecha" variante={variante}>

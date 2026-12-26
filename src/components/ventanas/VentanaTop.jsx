@@ -18,8 +18,8 @@ export default function VentanaTop({ juego }) {
         <SmartImage nombre={`juegos/${juego.id}`} alt={`Portada de ${juego.nombre}`} />
       </div>
       <div className="flex min-w-0 flex-col items-start gap-4">
-        <p className="text-durazno">Puesto {juego.puesto} entre los más jugados de Steam</p>
-        {juego.anio && <p className="text-humo">Publicado en Steam en {juego.anio}</p>}
+        <p className="text-cielo">Puesto {juego.puesto} entre los más jugados de Steam</p>
+        {juego.anio && <p className="text-niebla">Publicado en Steam en {juego.anio}</p>}
         <p className="font-titulo text-3xl font-extrabold">{etiquetaPrecio(juego)}</p>
         <Valoracion juego={juego} />
         {juego.precio > 0 && <BotonCompra id={juego.id} />}
@@ -28,12 +28,12 @@ export default function VentanaTop({ juego }) {
             Regalar
           </Boton>
         )}
-        {juego.precio === 0 && <p className="text-humo">Es gratuito: se descarga desde Steam.</p>}
-        <a href={enlaceSteam(juego.appid)} target="_blank" rel="noreferrer" className="py-2 text-durazno underline underline-offset-4">
+        {juego.precio === 0 && <p className="text-niebla">Es gratuito: se descarga desde Steam.</p>}
+        <a href={enlaceSteam(juego.appid)} target="_blank" rel="noreferrer" className="py-2 text-cielo underline underline-offset-4">
           Ver en Steam (se abre en otra pestaña)
         </a>
         {conServidor && (
-          <div className="self-stretch border-t border-crema/10 pt-3">
+          <div className="self-stretch border-t border-nieve/10 pt-3">
             <Resenas id={juego.id} soloSteam={!(juego.precio > 0)} />
           </div>
         )}

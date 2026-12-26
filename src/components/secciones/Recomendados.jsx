@@ -40,7 +40,7 @@ export default function Recomendados() {
               <button
                 type="button"
                 onClick={() => abrir('juego', { id: juego.id })}
-                className="anima group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-crema/10 bg-ciruela text-left transition-colors hover:border-coral"
+                className="anima tarjeta-luz group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-nieve/10 bg-pizarra text-left transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgb(20_142_255/0.35)]"
               >
                 <span className="block aspect-[4/5] w-full overflow-hidden">
                   <span className="block h-full transition-transform duration-500 group-hover:scale-105">
@@ -49,10 +49,10 @@ export default function Recomendados() {
                 </span>
                 <span className="flex flex-1 flex-col gap-1 p-3">
                   <span className="font-semibold">{juego.nombre}</span>
-                  <span className="text-sm text-humo">{gustos[motivo] ? `Porque te va ${nombreGenero(motivo).toLowerCase()}` : v?.nota}</span>
+                  <span className="text-sm text-niebla">{gustos[motivo] ? `Porque te va ${nombreGenero(motivo).toLowerCase()}` : v?.nota}</span>
                   <span className="mt-auto flex flex-wrap justify-between gap-1 pt-1">
-                    <span className="font-titulo font-extrabold text-durazno">{etiquetaPrecio(juego)}</span>
-                    {v && <span className="text-sm text-hielo">{v.pct} % positivas</span>}
+                    <span className="font-titulo font-extrabold text-cielo">{etiquetaPrecio(juego)}</span>
+                    {v && <span className="text-sm text-lima">{v.pct} % positivas</span>}
                   </span>
                 </span>
               </button>

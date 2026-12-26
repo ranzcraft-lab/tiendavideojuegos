@@ -1,15 +1,15 @@
 @import 'tailwindcss';
 
-/* Paleta «Brasa y hielo» y tipografías. Cambia aquí y cambia toda la página. */
+/* Paleta «Nexo»: azul noche, azul eléctrico, cielo y verde de compra. Cambia aquí y cambia toda la página. */
 @theme {
-  --color-noche: #14080d;
-  --color-ciruela: #241019;
-  --color-ciruela-alta: #351824;
-  --color-coral: #ff4d3d;
-  --color-durazno: #ffb38a;
-  --color-hielo: #8fe3f2;
-  --color-crema: #fbefea;
-  --color-humo: #c9a9a6;
+  --color-noche: #0b1019;
+  --color-pizarra: #131c2b;
+  --color-pizarra-alta: #1e2b41;
+  --color-azul: #0d72da;
+  --color-cielo: #8fd0ff;
+  --color-lima: #b4e65c;
+  --color-nieve: #eef4fb;
+  --color-niebla: #a0b2c9;
 
   --font-titulo: 'Orbitron Variable', 'Arial Black', sans-serif;
   --font-texto: 'Space Grotesk Variable', system-ui, sans-serif;
@@ -24,7 +24,7 @@
 
   body {
     overflow-x: clip;
-    color: var(--color-crema);
+    color: var(--color-nieve);
     font-family: var(--font-texto);
     line-height: 1.6;
   }
@@ -47,13 +47,13 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-hielo);
+    outline: 3px solid var(--color-lima);
     outline-offset: 3px;
   }
 
   ::selection {
-    background: var(--color-coral);
-    color: var(--color-noche);
+    background: var(--color-azul);
+    color: #fff;
   }
 }
 
@@ -63,7 +63,7 @@
   top: -5rem;
   z-index: 60;
   border-radius: 0.5rem;
-  background: var(--color-hielo);
+  background: var(--color-lima);
   color: var(--color-noche);
   padding: 0.6rem 1rem;
   font-weight: 600;
@@ -275,7 +275,7 @@ dialog.ventana {
   overflow: hidden;
 }
 dialog.ventana::backdrop {
-  background: rgb(10 3 6 / 0.78);
+  background: rgb(3 6 12 / 0.78);
   backdrop-filter: blur(8px);
 }
 
@@ -338,15 +338,227 @@ section:not([aria-roledescription='carrusel']) {
 #plataformas {
   background-image:
     url('./assets/patron-mandos.svg'),
-    radial-gradient(50rem 30rem at 50% 55%, rgb(255 77 61 / 0.12), transparent);
+    radial-gradient(50rem 30rem at 50% 55%, rgb(20 142 255 / 0.12), transparent);
 }
 
-/* Pie: fondo coral con los mismos dibujos en oscuro */
+/* Pie: azul profundo con los mismos dibujos en claro */
 .pie {
-  background-color: var(--color-coral);
+  background-color: #0b3566;
   background-image:
-    radial-gradient(34rem circle at var(--px, 50%) var(--py, 40%), rgb(255 179 138 / 0.75), transparent 70%),
+    radial-gradient(34rem circle at var(--px, 50%) var(--py, 40%), rgb(47 147 255 / 0.55), transparent 70%),
     url('./assets/patron-pie.svg');
+}
+
+/* ── Botones ──────────────────────────────────────────
+   Todos llevan .btn (forma, luz que sigue al puntero, pulsación) y una variante.
+   El azul es la acción principal, el verde es comprar, el resto acompaña. */
+@layer components {
+  .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background-repeat: no-repeat;
+    transition:
+      translate 0.2s ease,
+      scale 0.12s ease,
+      box-shadow 0.3s ease,
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      color 0.25s ease;
+  }
+  /* Luz bajo el puntero */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(6rem circle at var(--mx, 50%) var(--my, 50%), var(--luz, rgb(255 255 255 / 0.28)), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .btn:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+  .btn:hover {
+    translate: 0 -2px;
+  }
+  .btn:active {
+    translate: 0 0;
+    scale: 0.95;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .btn-azul {
+    color: #fff;
+    background-image: linear-gradient(180deg, #0d72da, #0a56aa);
+    border-color: rgb(143 208 255 / 0.4);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.22),
+      0 2px 10px rgb(0 0 0 / 0.35);
+  }
+  .btn-azul:is(:hover, :focus-visible) {
+    border-color: var(--color-cielo);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 6px 28px rgb(20 142 255 / 0.6);
+  }
+
+  .btn-comprar {
+    color: #fff;
+    background-image: linear-gradient(180deg, #4e8410, #345a0a);
+    border-color: rgb(180 230 92 / 0.45);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 2px 10px rgb(0 0 0 / 0.35);
+    --luz: rgb(214 255 140 / 0.35);
+  }
+  .btn-comprar:is(:hover, :focus-visible) {
+    border-color: var(--color-lima);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      0 6px 28px rgb(140 200 40 / 0.5);
+  }
+
+  /* Destello que cruza el botón al pasar el puntero */
+  .btn-azul::after,
+  .btn-comprar::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    bottom: -60%;
+    left: -60%;
+    z-index: -1;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.3), transparent);
+    rotate: 20deg;
+    transition: left 0.6s ease;
+  }
+  .btn-azul:is(:hover, :focus-visible)::after,
+  .btn-comprar:is(:hover, :focus-visible)::after {
+    left: 140%;
+  }
+
+  /* Secundarios: el color entra barriendo desde la izquierda */
+  .btn-suave,
+  .btn-claro {
+    background-image: linear-gradient(var(--relleno), var(--relleno));
+    background-size: 0% 100%;
+  }
+  .btn-suave {
+    --relleno: var(--color-cielo);
+    color: var(--color-cielo);
+    background-color: rgb(11 16 25 / 0.6);
+    border-color: rgb(143 208 255 / 0.4);
+  }
+  .btn-claro {
+    --relleno: var(--color-noche);
+    color: var(--color-noche);
+    border-color: rgb(11 16 25 / 0.55);
+  }
+  .btn-suave:is(:hover, :focus-visible),
+  .btn-claro:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+    border-color: var(--relleno);
+  }
+  .btn-suave:is(:hover, :focus-visible) {
+    color: var(--color-noche);
+    box-shadow: 0 6px 24px rgb(143 208 255 / 0.3);
+  }
+  .btn-claro:is(:hover, :focus-visible) {
+    color: var(--color-cielo);
+  }
+
+  .btn-oscuro {
+    color: var(--color-nieve);
+    background-color: var(--color-noche);
+    border-color: rgb(143 208 255 / 0.3);
+    --luz: rgb(20 142 255 / 0.7);
+  }
+  .btn-oscuro:is(:hover, :focus-visible) {
+    border-color: var(--color-azul);
+    box-shadow: 0 6px 24px rgb(11 16 25 / 0.55);
+  }
+
+  /* Cuadrados de solo icono: borde que se enciende y el icono crece */
+  .btn-icono {
+    color: var(--color-nieve);
+    background-color: rgb(19 28 43 / 0.82);
+    border-color: rgb(143 208 255 / 0.28);
+    --luz: rgb(20 142 255 / 0.75);
+  }
+  .btn-icono > svg {
+    transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-icono:is(:hover, :focus-visible) {
+    border-color: var(--color-cielo);
+    box-shadow:
+      0 0 0 1px rgb(143 208 255 / 0.5),
+      0 0 22px rgb(20 142 255 / 0.55);
+  }
+  .btn-icono:is(:hover, :focus-visible) > svg {
+    scale: 1.18;
+  }
+
+  /* Filtros y pestañas: una raya que crece por debajo */
+  .btn-chip {
+    color: var(--color-nieve);
+    background-color: rgb(143 208 255 / 0.07);
+    border-color: rgb(143 208 255 / 0.2);
+    --luz: rgb(20 142 255 / 0.45);
+  }
+  .btn-chip::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-cielo);
+    scale: 0 1;
+    transition: scale 0.3s ease;
+  }
+  .btn-chip:is(:hover, :focus-visible) {
+    border-color: rgb(143 208 255 / 0.6);
+  }
+  .btn-chip:is(:hover, :focus-visible, [aria-pressed='true'], [aria-current='page'])::after {
+    scale: 1 1;
+  }
+
+  /* Elegido */
+  .btn:is([aria-pressed='true'], [aria-current='page']) {
+    color: #fff;
+    background-color: var(--color-azul);
+    border-color: var(--color-cielo);
+  }
+
+  /* Tarjetas: un borde de luz que sigue al puntero */
+  .tarjeta-luz::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(18rem circle at var(--mx, 50%) var(--my, 50%), #fff, var(--color-cielo) 30%, transparent 70%),
+      rgb(47 147 255 / 0.75);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .tarjeta-luz:is(:hover, :focus-within, :focus-visible)::after {
+    opacity: 1;
+  }
 }
 
 /* Barra de desplazamiento con los colores de la tienda */
@@ -358,15 +570,15 @@ section:not([aria-roledescription='carrusel']) {
   background: var(--color-noche);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-coral);
+  background: var(--color-azul);
   border: 3px solid var(--color-noche);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-durazno);
+  background: var(--color-cielo);
 }
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: var(--color-coral) var(--color-noche);
+    scrollbar-color: var(--color-azul) var(--color-noche);
   }
 }

@@ -1,5 +1,5 @@
 // Etiqueta y control de formulario con el estilo de la tienda.
-export const claseCampo = 'min-h-12 w-full rounded-xl border border-crema/20 bg-noche px-3 text-crema focus:border-hielo'
+export const claseCampo = 'min-h-12 w-full rounded-xl border border-nieve/20 bg-noche px-3 text-nieve focus:border-lima'
 
 export default function Campo({ etiqueta, como: Control = 'input', className = '', children, ...resto }) {
   return (

@@ -15,16 +15,16 @@ export default function VentanaLanzamiento({ id }) {
       <div className="aspect-[16/10] overflow-hidden rounded-2xl">
         <SmartImage nombre={`lanzamientos/${juego.id}`} alt={`Ilustración de ${juego.nombre}`} forma="paisaje" />
       </div>
-      <p className="flex items-center gap-2 text-durazno">
+      <p className="flex items-center gap-2 text-cielo">
         <Icono nombre="calendario" />
         Fecha prevista: {fechaCorta(juego.fecha)} · {juego.genero}
       </p>
       <p className="text-lg">{juego.resumen}</p>
-      <a href={enlaceSteam(juego.appid)} target="_blank" rel="noreferrer" className="self-start py-2 text-durazno underline underline-offset-4">
+      <a href={enlaceSteam(juego.appid)} target="_blank" rel="noreferrer" className="self-start py-2 text-cielo underline underline-offset-4">
         Ver en Steam (se abre en otra pestaña)
       </a>
       {avisos.includes(juego.id) ? (
-        <p role="status" className="rounded-xl border border-hielo/50 p-3 text-hielo">
+        <p role="status" className="rounded-xl border border-lima/50 p-3 text-lima">
           {hayServidor ? 'Aviso activado. Guardamos tu correo para este lanzamiento.' : 'Aviso activado. Es una demostración: no se enviará ningún correo.'}
         </p>
       ) : (
