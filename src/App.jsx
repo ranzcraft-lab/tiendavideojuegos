@@ -17,7 +17,6 @@ import Lanzamientos from './components/secciones/Lanzamientos.jsx'
 import ComoFunciona from './components/secciones/ComoFunciona.jsx'
 import Plataformas from './components/secciones/Plataformas.jsx'
 import Biblioteca from './components/secciones/Biblioteca.jsx'
-import Comunidad from './components/secciones/Comunidad.jsx'
 import Cierre from './components/secciones/Cierre.jsx'
 
 const Panel = lazy(() => import('./admin/Panel.jsx'))
@@ -58,7 +57,6 @@ function Tienda() {
           <ComoFunciona />
           <Plataformas />
           <Biblioteca />
-          <Comunidad />
         </main>
         <Cierre />
       </ModalProvider>

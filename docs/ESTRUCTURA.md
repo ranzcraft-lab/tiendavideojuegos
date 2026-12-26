@@ -83,7 +83,6 @@ Tuteo, frases cortas, verbos en los botones («Añadir al carrito», «Ver ficha
 ** 6 Cómo funciona
 ** 7 Juega donde quieras
 ** 8 Tu biblioteca
-** 9 Comunidad
 ** 10 Preguntas, boletín y pie
 @endwbs
 ```
@@ -98,7 +97,6 @@ Navegación
 ├─ Cómo funciona
 ├─ Juega donde quieras
 ├─ Tu biblioteca
-├─ Comunidad
 └─ Preguntas · boletín · pie
 ```
 
@@ -111,7 +109,7 @@ Cada una tiene una composición distinta y entra con AOS una sola vez.
 ### 0. Navegación
 
 - **Composición:** barra transparente sobre el hero; al bajar se compacta y toma fondo.
-- **Textos:** Géneros · Catálogo · Oferta · Lanzamientos · Comunidad · Ayuda.
+- **Textos:** Géneros · Catálogo · Oferta · Lanzamientos · Ayuda.
 - **Iconos:** lupa (gira), biblioteca (se abre), bolsa (se balancea y muestra la cantidad).
 - **Ventanas:** Búsqueda, Carrito, Acceso. En móvil, menú a pantalla completa.
 
@@ -203,19 +201,6 @@ Precios y requisitos mínimos consultados en Steam el 26 de diciembre de 2026; n
 - **Interacción:** «Descargar» llena una barra de progreso; al terminar aparece «Jugar». Los juegos comprados se añaden aquí.
 - **Ventana:** juego instalado, con horas jugadas de ejemplo.
 
-### 9. Comunidad
-
-- **Título:** «Quedamos para jugar».
-- **Composición:** agenda en filas grandes; al pasar el mouse aparece la imagen del evento siguiendo al cursor.
-
-| Evento | Cuándo |
-|---|---|
-| Noche de cooperativo | 15 ene 2027, 20:00 |
-| Torneo Street Fighter 6 | 30 ene 2027, 17:00 |
-| Taller: crea tu primer nivel | 13 feb 2027, 11:00 |
-
-- **Ventana:** evento e inscripción.
-
 ### 10. Preguntas, boletín y pie
 
 - **Composición:** acordeón, boletín y un cierre con el logo en arco gigante que se abre con el mouse.
@@ -292,7 +277,6 @@ X / Volver / Esc / clic fuera / Atrás del navegador → vuelve a la anterior (o
 | Paso | Cómo funciona |
 | Plataforma | Juega donde quieras |
 | Juego instalado | Biblioteca |
-| Evento | Comunidad |
 | Texto | Preguntas y pie |
 
 Al cerrar, la página queda donde estaba y el foco vuelve al elemento que pulsaste.
@@ -340,7 +324,7 @@ package "src" {
 src/
 ├─ main.jsx · App.jsx · index.css
 ├─ config/marca.js        nombre, lema, moneda
-├─ data/                  juegos, géneros, lanzamientos, eventos, preguntas
+├─ data/                  juegos, géneros, lanzamientos, preguntas
 ├─ context/               ventanas, carrito y biblioteca
 ├─ hooks/                 puntero suave, movimiento reducido
 ├─ components/
@@ -354,7 +338,7 @@ src/
 
 ## 9. Imágenes
 
-El arte de los juegos, lanzamientos y eventos se carga desde los servidores de Steam; las direcciones están en `src/data/arteSteam.js`. Necesita conexión a internet: si una imagen no carga, se muestra una ilustración provisional.
+El arte de los juegos y lanzamientos se carga desde los servidores de Steam; las direcciones están en `src/data/arteSteam.js`. Necesita conexión a internet: si una imagen no carga, se muestra una ilustración provisional.
 
 Las imágenes pertenecen a sus editores. Sirven para esta maqueta; **para publicar la tienda hace falta su permiso**.
 

@@ -249,7 +249,7 @@ ruta(
 
 ruta('POST', '/registros', async ({ cuerpo, ip }) => {
   exigir(permitir(`registros:${ip}`, 20), 'Demasiados intentos. Espera unos minutos.', 429)
-  const tipo = ['boletin', 'aviso', 'evento'].find((x) => x === cuerpo.tipo)
+  const tipo = ['boletin', 'aviso'].find((x) => x === cuerpo.tipo)
   const correo = String(cuerpo.correo ?? '').trim().toLowerCase()
   exigir(tipo && correoValido(correo), 'Escribe un correo válido.')
   const datos = { tipo, correo, referencia: texto(cuerpo.referencia, 120, 'referencia', false) }

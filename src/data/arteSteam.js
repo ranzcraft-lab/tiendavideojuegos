@@ -58,10 +58,6 @@ export const arteSteam = {
   'generos/estrategia': `${base}/289070/library_600x900_2x.jpg`,
   'generos/simulacion': `${base}/413150/library_600x900_2x.jpg`,
 
-  // Eventos de ejemplo
-  'comunidad/evento-01': captura(juegos['stardew-valley'][1]),
-  'comunidad/evento-02': captura(juegos['street-fighter-6'][1]),
-  'comunidad/evento-03': captura('620/ss_f3f6787d74739d3b2ec8a484b5c994b3d31ef325.1920x1080.jpg'),
 
   ...Object.fromEntries(
     Object.entries(juegos).flatMap(([id, [app, foto]]) => [

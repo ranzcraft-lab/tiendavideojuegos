@@ -12,7 +12,6 @@ const inicial = () => ({
   propios: hayServidor ? [] : demo,
   descargas: hayServidor ? {} : { 'stardew-valley': 100 }, // porcentaje por juego
   avisos: [], // lanzamientos con «Avísame»
-  inscritos: [], // eventos
 })
 
 export default function CarritoProvider({ children }) {
@@ -82,9 +81,9 @@ export default function CarritoProvider({ children }) {
     setEstado((e) => (id in e.descargas ? e : { ...e, descargas: { ...e.descargas, [id]: 0 } }))
   }, [])
 
-  // lista: 'avisos' o 'inscritos'
+  // Apunta un correo al «Avísame» de un lanzamiento.
   const anotar = useCallback(async (lista, id, correo) => {
-    if (hayServidor) await api('/registros', { tipo: lista === 'avisos' ? 'aviso' : 'evento', referencia: id, correo })
+    if (hayServidor) await api('/registros', { tipo: 'aviso', referencia: id, correo })
     setEstado((e) => (e[lista].includes(id) ? e : { ...e, [lista]: [...e[lista], id] }))
   }, [])
 

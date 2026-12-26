@@ -119,7 +119,7 @@ export default function Cierre() {
           <p className="py-8 text-sm font-medium">
             © 2026 {marca.nombre}. Maqueta de demostración, sin relación con Valve, Steam ni los editores. Los nombres e
             imágenes de los juegos pertenecen a sus propietarios. Precios de referencia consultados en Steam el {fechaPrecios};
-            la oferta y los eventos son de ejemplo.
+            la oferta es de ejemplo.
           </p>
         </div>
       </footer>
