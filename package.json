@@ -1,0 +1,41 @@
+{
+  "name": "umbral",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "bd:local": "node servidor/base-local.mjs",
+    "bd:crear": "prisma db init && node servidor/preparar.mjs",
+    "bd:demo": "prisma db init && node servidor/preparar.mjs --demo",
+    "admin": "node servidor/hacer-admin.mjs",
+    "conectar": "node servidor/conectar.mjs",
+    "steam": "node servidor/traer-steam.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anybody": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/orbitron": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@prisma/orm-postgres": "^8.0.1",
+    "aos": "^2.3.4",
+    "dotenv": "^18.0.10",
+    "hls.js": "^1.7.5",
+    "nodemailer": "^11.4.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "prisma": "^8.0.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

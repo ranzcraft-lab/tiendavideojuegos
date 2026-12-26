@@ -1,0 +1,187 @@
+// use prisma-8
+
+capabilities {
+  +postgres17
+  +postgresDriver
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  correo       String   @unique
+  nombre       String
+  clave        String
+  rol          String   @default("cliente")
+  bloqueado    Boolean  @default(false)
+  aceptaAvisos Boolean  @default(false)
+  creado       DateTime @default(now())
+
+  @@rls
+}
+
+model Sesion {
+  id        String   @id
+  usuarioId Int
+  caduca    DateTime
+
+  @@rls
+}
+
+model Recuperacion {
+  id        String   @id
+  usuarioId Int
+  caduca    DateTime
+  usado     Boolean  @default(false)
+
+  @@rls
+}
+
+model Juego {
+  id       String   @id
+  appid    Int?
+  nombre   String
+  precio   Int
+  frase    String
+  historia String
+  generos  String
+  portada  String
+  visible  Boolean  @default(true)
+  orden    Int
+  creado   DateTime @default(now())
+
+  @@rls
+}
+
+model Promocion {
+  id        Int      @id @default(autoincrement())
+  juegoId   String
+  descuento Int
+  inicio    DateTime
+  fin       DateTime
+  avisada   Boolean  @default(false)
+
+  @@rls
+}
+
+model Cupon {
+  codigo    String   @id
+  descuento Int
+  caduca    DateTime
+  usosMax   Int
+  usos      Int      @default(0)
+
+  @@rls
+}
+
+model Clave {
+  id       Int    @id @default(autoincrement())
+  juegoId  String
+  codigo   String @unique
+  pedidoId Int?
+
+  @@rls
+}
+
+model Pedido {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  subtotal  Int
+  descuento Int
+  total     Int
+  cupon     String?
+  creado    DateTime @default(now())
+
+  @@rls
+}
+
+model Linea {
+  id       Int    @id @default(autoincrement())
+  pedidoId Int
+  juegoId  String
+  nombre   String
+  generos  String
+  precio   Int
+  // Correo de quien recibe el regalo; vacío si es para quien compra.
+  regaloPara String?
+
+  @@rls
+}
+
+model Resena {
+  id         Int      @id @default(autoincrement())
+  usuarioId  Int
+  juegoId    String
+  recomienda Boolean
+  texto      String
+  oculta     Boolean  @default(false)
+  creado     DateTime @default(now())
+
+  @@unique([usuarioId, juegoId])
+
+  @@rls
+}
+
+model Reembolso {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  lineaId   Int      @unique
+  nombre    String
+  importe   Int
+  motivo    String
+  estado    String   @default("pendiente")
+  creado    DateTime @default(now())
+  resuelto  DateTime?
+
+  @@rls
+}
+
+model Deseo {
+  id        Int    @id @default(autoincrement())
+  usuarioId Int
+  juegoId   String
+
+  @@unique([usuarioId, juegoId])
+
+  @@rls
+}
+
+model Carrito {
+  usuarioId   Int      @id
+  juegos      String
+  actualizado DateTime
+  avisado     Boolean  @default(false)
+
+  @@rls
+}
+
+model Registro {
+  id         Int      @id @default(autoincrement())
+  tipo       String
+  correo     String
+  referencia String
+  creado     DateTime @default(now())
+
+  @@unique([tipo, correo, referencia])
+
+  @@rls
+}
+
+model Correo {
+  id     Int      @id @default(autoincrement())
+  para   String
+  asunto String
+  html   String
+  estado String
+  creado DateTime @default(now())
+
+  @@rls
+}
+
+model Cambio {
+  id      Int      @id @default(autoincrement())
+  autor   String
+  accion  String
+  detalle String
+  creado  DateTime @default(now())
+
+  @@rls
+}

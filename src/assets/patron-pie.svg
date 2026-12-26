@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" fill="none" stroke="#14080d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.16">
+  <!-- Dibujos propios inspirados en mandos y consolas; no son logotipos de ninguna marca. -->
+  <!-- Figuras: triángulo, círculo, aspa y cuadrado -->
+  <path d="M52 40 70 72H34Z"/>
+  <circle cx="300" cy="60" r="17"/>
+  <path d="m424 206 28 28m0-28-28 28"/>
+  <rect x="196" y="414" width="32" height="32" rx="5"/>
+  <!-- Botones A, B, X, Y -->
+  <circle cx="172" cy="150" r="19"/><path d="m165 159 7-18 7 18m-11-6h8"/>
+  <circle cx="404" cy="388" r="19"/><path d="M399 379v18h7a5 5 0 0 0 0-9h-7m0 0h6a4.5 4.5 0 0 0 0-9h-6"/>
+  <circle cx="42" cy="330" r="19"/><path d="m35 323 14 14m0-14-14 14"/>
+  <circle cx="330" cy="262" r="19"/><path d="m323 253 7 9 7-9m-7 9v9"/>
+  <!-- Cruceta -->
+  <path d="M384 82h18v-18h18v18h18v18h-18v18h-18v-18h-18Z" transform="rotate(12 411 91)"/>
+  <!-- Mando -->
+  <g transform="translate(70 214) rotate(-12)">
+    <path d="M22 0h66c20 0 26 40 22 52s-20 10-30-8H30C20 62 4 64 0 52S2 0 22 0Z"/>
+    <path d="M22 18v14m-7-7h14"/>
+    <circle cx="82" cy="18" r="3.5"/><circle cx="92" cy="28" r="3.5"/>
+  </g>
+  <!-- Consola de mano con mandos laterales -->
+  <g transform="translate(228 334) rotate(9)">
+    <rect x="22" y="0" width="84" height="52" rx="3"/>
+    <path d="M22 0H12A12 12 0 0 0 0 12v28a12 12 0 0 0 12 12h10M106 0h10a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12h-10"/>
+    <circle cx="11" cy="16" r="4"/><circle cx="117" cy="34" r="4"/>
+  </g>
+</svg>
